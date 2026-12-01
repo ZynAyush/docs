@@ -15,9 +15,9 @@ The public documentation archive for my Minecraft projects. It brings project gu
 
 | Project | Guide | Official project/source |
 |---|---|---|
-| Carpet Fake Players | https://zynayush.github.io/docs/carpet-fake-players/ | https://modrinth.com/plugin/carpetfakeplayer |
-| No Fog (ZeroXFog listing) | https://zynayush.github.io/docs/zeroxfog/ | https://modrinth.com/resourcepack/zeroxfog |
-| Netherite Stones & Ores | https://zynayush.github.io/docs/netherite-stones-ores/ | https://modrinth.com/mod/netherite-stones-ores |
+| Carpet Fake Player | https://zynayush.github.io/docs/carpet-fake-players/ | https://modrinth.com/plugin/playerbots |
+| No Fog | https://zynayush.github.io/docs/zeroxfog/ | https://modrinth.com/resourcepack/zeroxfog |
+| Netherite Stones & Ores | https://zynayush.github.io/docs/netherite-stones-ores/ | https://modrinth.com/resourcepack/netherite-stones-ores |
 | Smooth Fonts 32x | https://zynayush.github.io/docs/smooth-fonts-32x/ | https://modrinth.com/resourcepack/smooth-fonts-32x |
 | Zyn's Better Teams | https://zynayush.github.io/docs/zyns-better-teams/ | https://github.com/ZynAyush/zyns-better-teams |
 | Birb SMP | https://zynayush.github.io/docs/birb-smp/ | https://modrinth.com/server/birb-smp |
