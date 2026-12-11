@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020818">
+<meta name="description" content="Security and release verification status for ZynAyush projects.">
+<title>Project Security — ZynAyush</title>
+<script>(function(){var t="dark";try{var s=localStorage.getItem("zynayush-theme");if(s==="light"||s==="dark"||s==="oled")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="/docs/style.css">
+<link rel="stylesheet" href="/docs/docs.css">
+<style>
+.security-wrap{width:min(1040px,calc(100% - 40px));margin:54px auto 90px}
+.security-hero{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.security-hero h1{font-size:clamp(28px,5vw,48px);line-height:1.25}
+.security-hero p,.security-card p{color:var(--muted)}
+.security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+.security-card{background:var(--panel);border:1px solid var(--line);padding:22px;min-width:0}
+.security-card h2{font-size:17px;margin:0 0 10px;color:var(--white)}
+.security-card .kind{font-size:11px;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase}
+.security-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+.security-links a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.security-note{border-left:3px solid var(--cyan);padding:14px 18px;background:var(--panel);color:var(--muted);font-size:14px;margin-top:22px}
+.security-status{display:inline-flex;align-items:center;gap:7px;color:#43c982;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+.security-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#43c982;box-shadow:0 0 0 3px #43c98222}
+@media(max-width:680px){.security-grid{grid-template-columns:1fr}.security-wrap{margin-top:30px}}
+</style>
+</head>
+<body><div class="shade"></div>
+<header class="site-header"><a class="logo" href="/docs/"><span>ZYNAYUSH<small>PROJECT ARCHIVE</small></span></a>
+<nav aria-label="Primary navigation"><a href="/docs/projects/">PROJECTS</a><a href="/docs/">HOME</a><a href="/docs/updates/">UPDATES</a><a class="nav-github" href="https://github.com/ZynAyush">GITHUB ↗</a></nav></header>
+<main class="security-wrap"><section class="security-hero"><p class="eyebrow">ZYNAYUSH / RELEASE INTEGRITY</p><h1>PROJECT <span class="cyan">SECURITY.</span></h1><p>Automated release verification status for downloadable projects published on Modrinth. Each run checks the downloaded release against Modrinth's published hashes and stores a report artifact.</p></section>
+<section class="security-grid" aria-label="Project security status">
+<article class="security-card"><span class="kind">Paper / Purpur plugin</span><h2>Carpet Fake Player</h2><p>Repository: <strong>ZynAyush/carpet-fake-players</strong>. Its automated verification workflow is active, and its latest recorded run completed successfully. Open the Actions page to inspect the run and its report artifacts.</p><div class="security-links"><a href="https://github.com/ZynAyush/carpet-fake-players/actions">Actions &amp; reports ↗</a><a href="https://modrinth.com/plugin/carpetfakeplayer">Modrinth ↗</a></div></article>
+<article class="security-card"><span class="kind">Resource pack · automated workflow</span><h2>No Fog (ZeroXFog)</h2><div class="security-status">Workflow run successful</div><p>Latest run verified the downloaded Modrinth ZIP against its SHA-1 and SHA-512 metadata, passed the ZIP integrity test, generated a SHA-256 checksum and uploaded a report artifact. ClamAV scanning was skipped in this run.</p><div class="security-links"><a href="https://github.com/ZynAyush/ZeroXFog/actions/runs/48833184257">Latest verification run ↗</a><a href="https://modrinth.com/resourcepack/zeroxfog">Modrinth ↗</a></div></article>
+<article class="security-card"><span class="kind">Resource pack · automated workflow</span><h2>Netherite Stones &amp; Ores</h2><div class="security-status">Workflow run successful</div><p>Latest run verified the downloaded Modrinth ZIP against its SHA-1 and SHA-512 metadata, passed the ZIP integrity test, generated a SHA-256 checksum and uploaded a report artifact. ClamAV scanning was skipped in this run.</p><div class="security-links"><a href="https://github.com/ZynAyush/Netherite-Stones-Ores/actions/runs/48833183043">Latest verification run ↗</a><a href="https://modrinth.com/resourcepack/netherite-stones-ores">Modrinth ↗</a></div></article>
+<article class="security-card"><span class="kind">Resource pack · automated workflow</span><h2>Smooth Fonts 32x</h2><div class="security-status">Workflow run successful</div><p>Latest run verified the downloaded Modrinth ZIP against its SHA-1 and SHA-512 metadata, passed the ZIP integrity test, generated a SHA-256 checksum and uploaded a report artifact. ClamAV scanning was skipped in this run.</p><div class="security-links"><a href="https://github.com/ZynAyush/Smooth-Fonts-32x/actions/runs/48833183145">Latest verification run ↗</a><a href="https://modrinth.com/resourcepack/smooth-fonts-32x">Modrinth ↗</a></div></article>
+</section>
+<aside class="security-note"><strong>Verification limits:</strong> A successful workflow confirms the downloaded file matched Modrinth's published SHA-1/SHA-512 metadata and passed ZIP integrity checks. SHA-256 is recorded for file identification. ClamAV scanning was skipped in the three latest resource-pack runs, so these results are not malware-clean certificates. Optional VirusTotal hash reputation is informational only. No hash or antivirus result guarantees a file is safe. Birb SMP is not included in this downloadable-project verification list.</aside>
+<p class="security-links"><a href="/docs/">← Back to project archive</a></p></main></body></html>
