@@ -41,18 +41,23 @@
   });
 
   // Resilient avatar loading for the creator's Minecraft skin head.
+  // Minotar documents username-based face endpoints; MCHeads is the fallback.
   const skinFallbacks = [
-    "https://mc-heads.net/avatar/ZynAyush/64",
-    "https://minotar.net/helm/ZynAyush/64.png",
+    "https://minotar.net/avatar/ZynAyush/64.png",
+    "https://mc-heads.net/avatar/ZynAyush/64/nohelm.png",
+    "https://mc-heads.net/avatar/ZynAyush/64.png",
     "https://mc-heads.net/head/ZynAyush/64"
   ];
   document.querySelectorAll("img.logo-skin-head").forEach(img => {
     let attempt = 0;
-    img.addEventListener("error", () => {
+    let finished = false;
+    const showFallback = () => {
+      if (finished) return;
       if (attempt < skinFallbacks.length) {
         img.src = skinFallbacks[attempt++];
         return;
       }
+      finished = true;
       img.hidden = true;
       if (!img.parentElement.querySelector(".logo-mark-fallback")) {
         const fallback = document.createElement("span");
@@ -61,7 +66,12 @@
         fallback.textContent = "ZA";
         img.insertAdjacentElement("afterend", fallback);
       }
-    });
-    if (img.src.includes("mc-heads.net/avatar/ZynAyush/64?")) img.src = skinFallbacks[0];
+    };
+    img.addEventListener("load", () => { finished = true; });
+    img.addEventListener("error", showFallback);
+    // Start with a fresh, documented username URL instead of a stale cached URL.
+    img.src = skinFallbacks[attempt++];
+    // Catch an image request that failed before this handler was attached.
+    if (img.complete && img.naturalWidth === 0) showFallback();
   });
 })();
