@@ -1723,3 +1723,65 @@ html[data-theme="light"] .comment-board h3{color:#6f7f45!important}
   .site-header>nav .nav-github{padding:7px 8px!important;font-size:8px!important}
   .site-header>nav .theme-toggle{flex-basis:33px!important;width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important}
 }
+
+/* Device-wide header and layout fixes */
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:clamp(10px,2vw,24px);min-width:0}
+.site-header>.logo{flex:0 0 auto;min-width:0}
+.logo-skin-head{display:block;flex:0 0 38px;width:38px;height:38px;object-fit:cover;image-rendering:pixelated;border:1px solid rgba(125,211,252,.65);border-radius:8px;background:#071b2d}
+.logo-mark-fallback{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(125,211,252,.65);border-radius:8px;background:#07314c;color:#8de4ff;font:800 13px/1 var(--pixel)}
+.site-header nav{min-width:0;align-items:center}
+.site-header a,.site-header button{touch-action:manipulation}
+img{max-width:100%}
+@media(max-width:900px){
+ .site-header{height:auto;min-height:68px;padding:10px 18px;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:10px}
+ .site-header>.sidebar-open{order:0;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 9px;white-space:nowrap}
+ .site-header>.logo{order:1;flex:0 1 auto;gap:8px}
+ .site-header nav{order:3;display:contents}
+ .site-header nav>a:not(.nav-github){display:none!important}
+ .site-header nav>.nav-github{display:inline-flex;order:4;flex:0 0 auto;padding:8px 9px;font-size:10px;white-space:nowrap}
+ .site-header nav>.theme-toggle{display:inline-grid;order:5;flex:0 0 36px;width:36px;height:36px;place-items:center}
+ .site-header .site-search-trigger{order:2;margin:0 0 0 auto;flex:0 0 auto;padding:8px}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,36px)}
+ .hero-desc{font-size:clamp(15px,2vw,18px)}
+ .pixel-ocean.minecraft-map{min-height:0}
+ .wrap{width:min(100% - 36px,1320px)}
+}
+@media(max-width:600px){
+ .site-header{padding:9px 12px;gap:7px;min-height:62px}
+ .site-header>.sidebar-open{padding:7px 8px;font-size:10px}
+ .site-header>.sidebar-open span:last-child{display:none}
+ .site-header>.logo{gap:6px;font-size:11px;letter-spacing:-.02em}
+ .site-header .logo small{font-size:8px;letter-spacing:.05em;margin-top:3px}
+ .logo-skin-head,.logo-mark-fallback{flex-basis:32px;width:32px;height:32px}
+ .site-header .site-search-trigger{padding:7px;margin-left:auto}
+ .site-header nav>.nav-github{font-size:9px;padding:7px 8px}
+ .site-header nav>.theme-toggle{width:32px;height:32px;flex-basis:32px}
+ .hero{grid-template-columns:1fr;padding-top:36px;padding-bottom:38px}
+ .hero-art{width:100%;max-width:620px}
+ .pixel-ocean.minecraft-map{aspect-ratio:1.12;min-height:220px}
+ .project-grid{grid-template-columns:1fr}
+ .project-card{grid-template-columns:minmax(112px,36%) minmax(0,1fr)}
+ .project-visual{min-height:190px}
+ .project-info{min-width:0;padding:16px 13px}
+ .project-info p{font-size:14px}
+ .card-links{gap:10px;overflow-wrap:anywhere}
+ .section{padding-top:48px;padding-bottom:50px}
+ .footer-inner{flex-wrap:wrap;gap:14px}
+}
+@media(max-width:380px){
+ .site-header{gap:5px;padding-inline:8px}
+ .site-header>.logo{font-size:10px;gap:5px}
+ .site-header .logo small{font-size:7px}
+ .logo-skin-head,.logo-mark-fallback{width:29px;height:29px;flex-basis:29px}
+ .site-header .site-search-trigger{display:none}
+ .site-header nav>.nav-github{padding:6px;font-size:8px}
+ .project-card{grid-template-columns:1fr}
+ .project-visual{min-height:160px;border-right:0;border-bottom:1px solid #16517c}
+}
+@media(hover:none),(pointer:coarse){
+ .project-card:hover{transform:none}
+ .pixel-btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header *, .project-card, .pixel-btn{transition:none!important;animation:none!important}
+}

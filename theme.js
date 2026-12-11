@@ -39,4 +39,29 @@
     const current = root.getAttribute("data-theme") || "dark";
     applyTheme(nextMode[current] || "dark", true);
   });
+
+  // Resilient avatar loading for the creator's Minecraft skin head.
+  const skinFallbacks = [
+    "https://mc-heads.net/avatar/ZynAyush/64",
+    "https://minotar.net/helm/ZynAyush/64.png",
+    "https://mc-heads.net/head/ZynAyush/64"
+  ];
+  document.querySelectorAll("img.logo-skin-head").forEach(img => {
+    let attempt = 0;
+    img.addEventListener("error", () => {
+      if (attempt < skinFallbacks.length) {
+        img.src = skinFallbacks[attempt++];
+        return;
+      }
+      img.hidden = true;
+      if (!img.parentElement.querySelector(".logo-mark-fallback")) {
+        const fallback = document.createElement("span");
+        fallback.className = "logo-mark-fallback";
+        fallback.setAttribute("aria-label", "ZynAyush");
+        fallback.textContent = "ZA";
+        img.insertAdjacentElement("afterend", fallback);
+      }
+    });
+    if (img.src.includes("mc-heads.net/avatar/ZynAyush/64?")) img.src = skinFallbacks[0];
+  });
 })();
