@@ -419,7 +419,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       ".site-progress-active{position:relative!important}",
       ".site-progress-indicator{position:absolute;z-index:8;top:8px;right:8px;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:siteProgressSpin .72s linear infinite;pointer-events:none}",
       "@keyframes siteProgressSpin{to{transform:rotate(360deg)}}",
-      ".tap-pill-guide{position:absolute;z-index:7;top:10px;right:10px;padding:5px 8px;border:1px solid var(--cyan,#49bfff);border-radius:999px;background:var(--panel,#061326);color:var(--cyan,#49bfff);font:800 9px/1 var(--body, sans-serif);letter-spacing:.08em;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}",
+      ".project-card[data-doc-url]{position:relative}.tap-pill-guide{position:absolute;z-index:7;top:10px;right:10px;padding:5px 8px;border:1px solid var(--cyan,#49bfff);border-radius:999px;background:var(--panel,#061326);color:var(--cyan,#49bfff);font:800 9px/1 var(--body, sans-serif);letter-spacing:.08em;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}",
       ".project-card.velocity-tilt-active:hover{transform:perspective(900px) rotateX(var(--site-tilt-x,0deg)) rotateY(var(--site-tilt-y,0deg)) translateY(-3px)!important;transform-style:preserve-3d}",
       ".site-toggle-squash{animation:siteToggleSquash .24s cubic-bezier(.2,.8,.2,1)}",
       "@keyframes siteToggleSquash{0%,100%{scale:1}42%{scale:.91 1.06}72%{scale:1.035 .97}}",
@@ -556,7 +556,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest("a[href]");
-    const card = !link && event.target.closest(".project-card[data-doc-url]");
+    const card = !link && !event.target.closest("button") && event.target.closest(".project-card[data-doc-url]");
     if (!link && !card) return;
     if (link && (link.hasAttribute("download") || (link.target && link.target !== "_self"))) return;
     const rawHref = link ? link.getAttribute("href") : card.getAttribute("data-doc-url");
