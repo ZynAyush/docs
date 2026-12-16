@@ -680,3 +680,96 @@ html[data-theme="light"] body.homepage .hero-product-feature::before{--ds-blend-
 .site-sidebar-backdrop[hidden],.site-search-backdrop[hidden]{
  display:none!important;visibility:hidden!important;pointer-events:none!important;
 }
+
+
+/* Brand restoration and final typography scale. Existing dark/cyan design tokens stay authoritative. */
+:root{--ds-font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--ds-text-body:16px;--ds-text-label:12px;--ds-text-small:13px;--ds-line-readable:1.65}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:var(--ds-font-sans)!important;font-size:16px!important;line-height:1.65!important;font-weight:450}
+h1,h2,h3,h4,.hero-copy h1,.doc-hero h1,.project-info h3{font-family:var(--ds-font-sans)!important;font-style:normal!important;text-wrap:balance;overflow-wrap:break-word}
+p,li{font-family:var(--ds-font-sans)!important;font-size:16px;line-height:1.65}
+:where(.hero,.section,.doc-hero,.doc-section,.project-info,.community-card,.faq-item) em,:where(.hero,.section,.doc-hero,.doc-section,.project-info,.community-card,.faq-item) i{font-style:normal!important}
+code,pre,kbd,samp,.doc-code{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace!important;font-variant-numeric:slashed-zero tabular-nums}
+.version,.version-number,time,[data-count],[data-counter],.doc-table td,.doc-table th{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:'tnum' 1}
+.sidebar-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:60px}
+.sidebar-brand{display:flex!important;align-items:center!important;gap:11px!important;min-width:0;color:inherit!important;text-decoration:none!important}
+.sidebar-brand-head{display:block!important;width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:cover;border-radius:9px;border:1px solid var(--ds-alpha-border);background:var(--panel2)}
+.sidebar-brand-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+.sidebar-brand-copy strong{font:800 15px/1.1 var(--ds-font-sans);letter-spacing:-.025em;color:var(--white)}
+.sidebar-brand-copy small{font:700 11px/1.2 var(--ds-font-sans);letter-spacing:.07em;color:var(--muted)}
+.sidebar-icon{display:inline-block;width:19px;height:19px;min-width:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.sidebar-icon.github-mark,.github-mark{fill:currentColor;stroke:none}
+.sidebar-link{display:flex!important;align-items:center!important;gap:12px!important;min-height:46px!important;padding:11px 12px!important;font:650 15px/1.3 var(--ds-font-sans)!important;letter-spacing:0!important}
+.sidebar-link>span{min-width:0;line-height:1.35}
+.sidebar-section-label{font-size:12px!important;letter-spacing:.06em!important;font-weight:750!important}
+.site-header .nav-github{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:100px;min-height:44px;padding:9px 13px!important;border:1px solid var(--ds-alpha-border)!important;border-radius:9px!important;background:transparent!important;color:var(--cyan)!important;font:750 12px/1.2 var(--ds-font-sans)!important;letter-spacing:.035em!important;text-decoration:none!important;white-space:nowrap!important}
+.nav-github .github-mark{display:block;width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+.site-header .nav-github:hover{border-color:var(--cyan)!important;background:var(--ds-accent-soft)!important}
+.project-icon-real,.hero-product-image,.security-product-image,.docs-index-product-image{display:block;object-fit:contain;max-width:100%;height:auto}
+.project-icon-real{width:88px!important;height:88px!important;border-radius:12px!important;border:1px solid var(--ds-alpha-border)!important;background:var(--panel2)!important;box-shadow:none!important}
+.project-icon-fallback{font-family:var(--ds-font-sans)!important;font-size:20px!important;letter-spacing:0!important;border-radius:12px!important}
+.discord-server-icon{display:block;width:64px!important;height:64px!important;aspect-ratio:1;object-fit:cover;border-radius:14px!important}
+.docs-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.docs-index-card{min-width:0;overflow:hidden;border:1px solid var(--ds-alpha-border)!important;border-radius:var(--ds-radius-shell)!important;background:var(--panel)!important;box-shadow:var(--ds-dark-elevation)!important}
+.docs-index-art{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:20px!important;background:var(--panel2)!important;border-inline-end:1px solid var(--ds-alpha-border)!important}
+.docs-index-art .docs-index-product-image{width:clamp(76px,9vw,116px)!important;height:clamp(76px,9vw,116px)!important;object-fit:contain;border-radius:12px!important;border:1px solid var(--ds-alpha-border);background:var(--panel)}
+.docs-index-copy{min-width:0;padding:clamp(17px,2.2vw,25px)!important}
+.docs-index-kind{display:block;margin:0 0 10px!important;font:750 12px/1.4 var(--ds-font-sans)!important;letter-spacing:.06em!important;color:var(--gold)!important;text-transform:uppercase}
+.docs-index-copy h2{font-size:clamp(19px,2vw,24px)!important;line-height:1.25!important;letter-spacing:-.03em!important;margin:0 0 10px!important}
+.docs-index-copy p{font-size:15.5px!important;line-height:1.65!important;color:var(--ds-copy)!important;margin:0 0 14px!important}
+.docs-index-open{display:inline-flex!important;align-items:center;min-height:42px;padding:8px 12px!important;border:1px solid var(--ds-alpha-border)!important;border-radius:var(--ds-radius-control)!important;color:var(--cyan)!important;font:750 12px/1.2 var(--ds-font-sans)!important;letter-spacing:.025em!important}
+.docs-index-card:hover .docs-index-open{background:var(--ds-accent-soft)!important;border-color:var(--cyan)!important}
+.security-product-image{width:96px!important;height:96px!important;object-fit:contain;border-radius:12px!important;border:1px solid var(--ds-alpha-border);background:var(--panel2);box-shadow:none!important}
+body.homepage .hero-copy h1{font-size:clamp(34px,4.4vw,56px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+body.homepage .hero-desc{font-size:clamp(16px,1.4vw,18px)!important;line-height:1.7!important}
+body.homepage .project-info h3{font-size:18px!important;line-height:1.3!important;font-weight:800!important}
+body.homepage .project-info p{font-size:15px!important;line-height:1.6!important}
+body.homepage .tags span{font-size:12px!important;line-height:1.3!important;font-weight:700!important;min-height:27px!important;padding:5px 9px!important}
+body.homepage .card-links{display:flex;flex-wrap:wrap;gap:6px 12px!important;font-size:12px!important;font-weight:750!important}
+body.homepage .card-links a{display:inline-flex;align-items:center;min-height:42px!important;font-size:12px!important;line-height:1.25!important}
+body.homepage .hero-product-copy h2{font-size:clamp(21px,2.1vw,28px)!important;line-height:1.2!important}
+body.homepage .hero-product-copy p{font-size:15px!important;line-height:1.6!important}
+body.homepage .hero-product-links a{font-size:13px!important;min-height:44px!important}
+.doc-hero h1{font-size:clamp(30px,4vw,46px)!important;line-height:1.14!important;letter-spacing:-.04em!important}
+.doc-hero .lede{font-size:16px!important;line-height:1.7!important}
+.doc-section p,.doc-section li,.faq-item p,.faq-item li{font-size:16px!important;line-height:1.7!important}
+.doc-section h2,.faq-item summary{font-size:18px!important;line-height:1.35!important}
+.doc-actions a{font-size:13px!important;font-weight:750!important;min-height:44px!important}
+.doc-table td,.doc-table th{font-size:13px!important}
+html[data-theme="light"]{--bg:#f3f7fa;--panel:#fff;--panel2:#eaf1f6;--line:#cbd8e1;--white:#173246;--muted:#526a7c;--cyan:#087da8;--blue:#116b91;--gold:#80601f;--ds-copy:#3e586b;--ds-line:rgba(22,85,115,.18);--ds-alpha-border:rgba(8,110,150,.24)}
+html[data-theme="light"] body,html[data-theme="light"] .site-sidebar{background:#f3f7fa!important;color:#173246!important}
+html[data-theme="light"] .site-sidebar{background:#f7fafc!important;border-color:#cbd8e1!important}
+html[data-theme="light"] .sidebar-brand-copy strong{color:#173246!important}
+html[data-theme="light"] .docs-index-card,html[data-theme="light"] .doc-section,html[data-theme="light"] .faq-item,html[data-theme="light"] .update-card,html[data-theme="light"] .community-card,html[data-theme="light"] .discussion-card{background:#fff!important;border-color:#cfdae2!important;box-shadow:var(--ds-light-elevation)!important;color:#173246!important}
+html[data-theme="light"] .docs-index-copy p,html[data-theme="light"] .doc-section p,html[data-theme="light"] .doc-section li,html[data-theme="light"] .faq-item p{color:#3e586b!important}
+html[data-theme="light"] .docs-index-open{color:#087da8!important;border-color:rgba(8,110,150,.3)!important}
+@media(max-width:900px){.site-header>nav>.nav-github{width:auto!important;min-width:88px!important;max-width:104px!important;padding:7px 9px!important;font-size:10px!important;gap:6px!important}.site-header>nav>.nav-github .github-mark{width:18px;height:18px;flex-basis:18px}}
+@media(max-width:760px){
+ .docs-index-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .docs-index-card{display:grid!important;grid-template-columns:minmax(96px,34%) minmax(0,1fr)!important;min-height:0!important}
+ .docs-index-art{min-height:170px!important;padding:12px!important;border-inline-end:1px solid var(--ds-alpha-border)!important;border-bottom:0!important}
+ .docs-index-art .docs-index-product-image{width:min(100px,80%)!important;height:auto!important;aspect-ratio:1}
+ .docs-index-copy{padding:17px 15px!important}
+ .docs-index-copy h2{font-size:19px!important;line-height:1.25!important}
+ .docs-index-copy p{font-size:15px!important;line-height:1.6!important}
+ .docs-index-open{font-size:12px!important;min-height:42px!important}
+ body.homepage .project-info h3{font-size:16px!important}
+ body.homepage .project-info p{font-size:15px!important;line-height:1.55!important}
+ body.homepage .tags span{font-size:12px!important}
+ body.homepage .card-links a{font-size:12px!important;min-height:40px!important}
+ body.homepage .hero-product-copy p{font-size:14.5px!important}
+ .sidebar-brand-head{width:36px!important;height:36px!important;flex-basis:36px!important}
+ .sidebar-brand-copy strong{font-size:15px!important}.sidebar-brand-copy small{font-size:11px!important}
+}
+@media(max-width:380px){
+ .site-header>nav>.nav-github{min-width:82px!important;padding-inline:7px!important;font-size:9px!important}
+ .site-header>nav>.nav-github .github-mark{width:17px;height:17px;flex-basis:17px}
+ .site-header .logo small{font-size:8px!important}
+ .docs-index-card{grid-template-columns:88px minmax(0,1fr)!important}
+ .docs-index-art{min-height:150px!important;padding:9px!important}
+ .docs-index-art .docs-index-product-image{width:68px!important;height:68px!important}
+ .docs-index-copy{padding:14px 12px!important}
+ .docs-index-copy h2{font-size:17px!important}.docs-index-copy p{font-size:14px!important}
+}
+@media(hover:none),(pointer:coarse){.site-header .nav-github:hover,.sidebar-link:hover,.docs-index-card:hover .docs-index-open{background:transparent!important;filter:none!important}}
+@media(prefers-reduced-motion:reduce){.sidebar-link,.nav-github,.docs-index-card,.docs-index-open{animation:none!important;transition:none!important}}
