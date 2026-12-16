@@ -190,8 +190,13 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   const bugGithub = document.getElementById("bug-github-choice");
   const bugClose = document.querySelector("[data-bug-close]");
   let previousFocus = null;
+  let bugCloseTimer = 0;
+  const prefersReducedMotionForBug = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const openBugPanel = trigger => {
     if (!bugPanel || !bugGithub) return;
+    if (bugCloseTimer) window.clearTimeout(bugCloseTimer);
+    bugCloseTimer = 0;
+    bugPanel.classList.remove("is-closing");
     previousFocus = trigger;
     const issueUrl = trigger && trigger.dataset.githubIssue;
     bugGithub.href = issueUrl || "https://github.com/ZynAyush/docs/issues";
@@ -201,11 +206,20 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     if (bugClose) bugClose.focus();
   };
   const closeBugPanel = () => {
-    if (!bugPanel) return;
-    bugPanel.hidden = true;
+    if (!bugPanel || bugPanel.hidden || bugPanel.classList.contains("is-closing")) return;
     bugPanel.setAttribute("aria-hidden", "true");
     document.documentElement.classList.remove("bug-report-open");
-    if (previousFocus && previousFocus.focus) previousFocus.focus();
+    const finishClose = () => {
+      bugPanel.hidden = true;
+      bugPanel.classList.remove("is-closing");
+      bugCloseTimer = 0;
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
+    };
+    if (prefersReducedMotionForBug()) finishClose();
+    else {
+      bugPanel.classList.add("is-closing");
+      bugCloseTimer = window.setTimeout(finishClose, 155);
+    }
   };
   document.addEventListener("click", event => {
     const trigger = event.target.closest("[data-bug-report]");
@@ -318,7 +332,12 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       results.appendChild(link);
     });
   };
+  let searchCloseTimer = 0;
+  const prefersReducedMotionForSearch = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const open = () => {
+    if (searchCloseTimer) window.clearTimeout(searchCloseTimer);
+    searchCloseTimer = 0;
+    overlay.classList.remove("is-closing");
     previousFocus = document.activeElement;
     overlay.hidden = false;
     document.documentElement.classList.add("site-search-open");
@@ -326,9 +345,19 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     input.focus();
   };
   const close = () => {
-    overlay.hidden = true;
+    if (overlay.hidden || overlay.classList.contains("is-closing")) return;
+    const finishClose = () => {
+      overlay.hidden = true;
+      overlay.classList.remove("is-closing");
+      searchCloseTimer = 0;
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    };
     document.documentElement.classList.remove("site-search-open");
-    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    if (prefersReducedMotionForSearch()) finishClose();
+    else {
+      overlay.classList.add("is-closing");
+      searchCloseTimer = window.setTimeout(finishClose, 155);
+    }
   };
   const move = (direction) => {
     const links = Array.from(results.querySelectorAll("a"));
@@ -589,4 +618,83 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       }, visibleFor);
     }
   } catch (_) {}
+})();
+
+
+/* Interaction safeguards: pointer-only press feedback and trigger-origin-aware panels. */
+(() => {
+  "use strict";
+  const reduceMotion = () => !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* Pointer presses only: keyboard activation/focus never receives a press animation. */
+  let pressedControl = null;
+  const pressableSelector = "button,.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.translate-page-button,[role='button']";
+  const clearPressed = () => {
+    if (pressedControl) pressedControl.classList.remove("ds-pointer-pressed");
+    pressedControl = null;
+  };
+  document.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || event.isPrimary === false) return;
+    const control = event.target.closest(pressableSelector);
+    if (!control || control.matches(":disabled,[aria-disabled='true']")) return;
+    clearPressed();
+    pressedControl = control;
+    control.classList.add("ds-pointer-pressed");
+  }, true);
+  document.addEventListener("pointerup", clearPressed, true);
+  document.addEventListener("pointercancel", clearPressed, true);
+  window.addEventListener("blur", clearPressed);
+
+  /* Work out a popover's transform origin from the invoking control, not the viewport center. */
+  const clampPercent = value => Math.max(0, Math.min(100, value));
+  const setPopoverOrigin = trigger => {
+    if (!trigger) return;
+    let target = null;
+    const targetId = trigger.getAttribute("popovertarget") ||
+      trigger.getAttribute("aria-controls") ||
+      trigger.getAttribute("data-popover-target");
+    if (targetId) target = document.getElementById(targetId.replace(/^#/, ""));
+    if (!target && trigger.matches(".site-search-trigger")) {
+      target = document.querySelector("#site-search-overlay .site-search-dialog");
+    }
+    if (!target && trigger.matches("[data-bug-report]")) {
+      target = document.querySelector("#bug-report-panel .bug-report-panel");
+    }
+    if (!target && trigger.matches("[data-sidebar-open]")) target = document.getElementById("site-sidebar");
+    if (!target) return;
+    const anchor = trigger.getBoundingClientRect();
+    const panel = target.getBoundingClientRect();
+    let x, y;
+    if (panel.width > 0 && panel.height > 0) {
+      x = clampPercent(((anchor.left + anchor.width / 2 - panel.left) / panel.width) * 100);
+      y = clampPercent(((anchor.top + anchor.height / 2 - panel.top) / panel.height) * 100);
+    } else {
+      x = clampPercent(((anchor.left + anchor.width / 2) / Math.max(1, window.innerWidth)) * 100);
+      y = 0;
+    }
+    target.style.setProperty("--ds-popover-origin", x.toFixed(1) + "% " + y.toFixed(1) + "%");
+  };
+  document.addEventListener("pointerdown", event => {
+    const trigger = event.target.closest(
+      "[popovertarget],[aria-haspopup],[data-popover-trigger],[data-bug-report],.site-search-trigger,[data-sidebar-open]"
+    );
+    if (trigger) setPopoverOrigin(trigger);
+  }, true);
+
+  /* Keep the drawer's transform origin aligned with the actual menu button. */
+  const menuButton = document.querySelector("[data-sidebar-open]");
+  const sidebar = document.getElementById("site-sidebar");
+  if (menuButton && sidebar) {
+    const setSidebarOrigin = () => {
+      const rect = menuButton.getBoundingClientRect();
+      sidebar.style.setProperty("--site-menu-origin-x", Math.round(rect.left + rect.width / 2) + "px");
+      sidebar.style.setProperty("--site-menu-origin-y", Math.round(rect.top + rect.height / 2) + "px");
+    };
+    menuButton.addEventListener("pointerdown", setSidebarOrigin, {passive:true});
+    menuButton.addEventListener("pointerenter", setSidebarOrigin, {passive:true});
+    menuButton.addEventListener("focus", setSidebarOrigin);
+    window.addEventListener("resize", setSidebarOrigin, {passive:true});
+    setSidebarOrigin();
+  }
 })();
