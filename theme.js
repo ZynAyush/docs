@@ -12,7 +12,7 @@
     } catch (_) {}
     return "dark";
   };
-  const applyTheme = (mode, persist = false) => {
+  const applyTheme = (mode, persist = false, animateIcon = false) => {
     const current = themes.includes(mode) ? mode : "dark";
     root.setAttribute("data-theme", current);
     root.style.colorScheme = current === "oled" ? "dark" : current;
@@ -23,7 +23,14 @@
       button.setAttribute("aria-pressed", String(current !== "dark"));
       button.setAttribute("aria-label", "Current theme: " + current.toUpperCase() + ". Click to switch to " + next.toUpperCase() + " mode.");
       button.setAttribute("title", current.toUpperCase() + " mode · next: " + next.toUpperCase());
-      if (icon) icon.textContent = icons[current];
+      if (icon) {
+        icon.textContent = icons[current];
+        if (animateIcon && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          icon.classList.remove("ds-icon-swapping");
+          void icon.offsetWidth;
+          icon.classList.add("ds-icon-swapping");
+        }
+      }
       button.dataset.currentTheme = current;
     });
     if (persist) {
@@ -37,7 +44,7 @@
     const button = event.target.closest("[data-theme-toggle]");
     if (!button) return;
     const current = root.getAttribute("data-theme") || "dark";
-    applyTheme(nextMode[current] || "dark", true);
+    applyTheme(nextMode[current] || "dark", true, event.detail > 0);
   });
 
   // Resilient avatar loading for the creator's Minecraft skin head.

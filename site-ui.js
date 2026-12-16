@@ -651,17 +651,14 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   const setPopoverOrigin = trigger => {
     if (!trigger) return;
     let target = null;
-    const targetId = trigger.getAttribute("popovertarget") ||
-      trigger.getAttribute("aria-controls") ||
-      trigger.getAttribute("data-popover-target");
-    if (targetId) target = document.getElementById(targetId.replace(/^#/, ""));
-    if (!target && trigger.matches(".site-search-trigger")) {
-      target = document.querySelector("#site-search-overlay .site-search-dialog");
-    }
-    if (!target && trigger.matches("[data-bug-report]")) {
-      target = document.querySelector("#bug-report-panel .bug-report-panel");
-    }
-    if (!target && trigger.matches("[data-sidebar-open]")) target = document.getElementById("site-sidebar");
+    /* Resolve visible content first: aria-controls often points at the full-screen overlay. */
+    if (trigger.matches(".site-search-trigger")) target = document.querySelector("#site-search-overlay .site-search-dialog");
+    else if (trigger.matches("[data-bug-report]")) target = document.querySelector("#bug-report-panel .bug-report-panel");
+    else if (trigger.matches("[data-sidebar-open]")) target = document.getElementById("site-sidebar");
+    const targetId = trigger.getAttribute("popovertarget") || trigger.getAttribute("aria-controls") || trigger.getAttribute("data-popover-target");
+    if (!target && targetId) target = document.getElementById(targetId.replace(/^#/, ""));
+    if (target && target.id === "site-search-overlay") target = target.querySelector(".site-search-dialog") || target;
+    if (target && target.id === "bug-report-panel") target = target.querySelector(".bug-report-panel") || target;
     if (!target) return;
     const anchor = trigger.getBoundingClientRect();
     const panel = target.getBoundingClientRect();

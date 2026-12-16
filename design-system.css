@@ -258,3 +258,20 @@ html.motion-ready .updates-list>.update-card.motion-reveal{
     transition:none!important;transform:none!important;scale:1!important;
   }
 }
+
+
+/* Final interaction-system pass: accessible targets, stable swaps, and touch-safe motion. */
+:root{--ds-ease-arc:cubic-bezier(.22,.68,.24,1);--ds-ease-pop:cubic-bezier(.16,1,.3,1);--ds-time-icon:180ms}
+:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.nav-github,.site-search-trigger,.sidebar-open,.theme-toggle,.backtop-float,.sidebar-close,.bug-report-close,.translate-page-button){min-width:44px;min-height:44px;transform-origin:center;backface-visibility:hidden}
+.ds-pointer-pressed{scale:.97!important;transition:scale 90ms var(--ds-ease-pop)!important}
+.theme-toggle-icon{display:inline-grid;place-items:center;inline-size:1.25em;block-size:1.25em;vertical-align:middle;transition:filter var(--ds-time-icon) var(--ds-ease-pop)}
+.theme-toggle-icon.ds-icon-swapping{animation:ds-icon-blur-swap var(--ds-time-icon) var(--ds-ease-pop) both}
+@keyframes ds-icon-blur-swap{0%,100%{filter:blur(0);opacity:1}45%{filter:blur(1.35px);opacity:.72}}
+.card-links a,.about-links a,.sidebar-link,.site-search-results a{min-height:44px}
+.card-links a,.about-links a{display:inline-flex;align-items:center;padding-block:7px}
+@media(hover:none),(pointer:coarse){
+ :where(a,button,[role=button],.project-card,.community-card,.discussion-card,.faq-item,.update-card,.docs-index-card):hover:not(.ds-pointer-pressed){transform:none!important;scale:1!important;filter:none!important;animation:none!important}
+ :where(.project-card,.community-card,.discussion-card,.faq-item,.update-card,.docs-index-card):hover{box-shadow:var(--ds-panel-shadow)!important;background-position:0 50%!important}
+ .theme-toggle:hover .theme-toggle-icon,.logo:hover .logo-skin-head,.sidebar-link:hover>span{transform:none!important;filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){.theme-toggle-icon.ds-icon-swapping{animation:none!important}.ds-pointer-pressed{scale:1!important;transition:none!important}}
