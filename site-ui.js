@@ -144,28 +144,7 @@
     }
   });
 
-  // Subtle scroll-in motion for sections and documentation, with graceful fallback.
-  const revealTargets = document.querySelectorAll(
-    ".hero .eyebrow, .hero h1, .hero-desc, .hero-meta, .hero .pixel-btn, .art-frame, .section-head, .project-card, .status-inner, .community-wrap, .doc-hero, .doc-section, .update-card, .updates-note, .comments-heading, .comments-preview, .discussion-fallback-card"
-  );
-  if (revealTargets.length && "IntersectionObserver" in window) {
-    root.classList.add("motion-ready");
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
-    revealTargets.forEach((element, index) => {
-      element.classList.add("motion-reveal");
-      if (element.classList.contains("project-card")) {
-        element.style.setProperty("--reveal-delay", (index % 4) * 65 + "ms");
-      }
-      revealObserver.observe(element);
-    });
-  }
+  // Scroll-reveal animation is intentionally omitted; sections render in place.
 })();
 /* Whole project card opens its documentation; nested source/download links keep their own actions. */
 document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
@@ -272,8 +251,8 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   if (document.getElementById("site-search-overlay")) return;
 
   const pages = [
-    ["Home", "/docs/home/", "Main project archive · Minecraft projects and tools"],
-    ["Projects", "/docs/projects/", "All public Minecraft projects · mods plugins resource packs"],
+    ["Home", "/docs/home/", "Main project archive, Minecraft projects and tools"],
+    ["Projects", "/docs/projects/", "All public Minecraft projects, mods plugins resource packs"],
     ["About Me", "/docs/about/", "About ZynAyush and development focus"],
     ["Documentation", "/docs/docs/", "Project guides installation setup and troubleshooting"],
     ["FAQ", "/docs/faq/", "Common questions and answers"],
