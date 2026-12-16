@@ -390,3 +390,203 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   document.head.appendChild(style);
 })();
 
+
+
+/* Optional interaction polish: restrained, responsive, and disabled for reduced motion. */
+(() => {
+  "use strict";
+  if (window.__zynayushInteractionPolishV1) return;
+  window.__zynayushInteractionPolishV1 = true;
+
+  const root = document.documentElement;
+  const reduceMotion = !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const finePointer = !!(window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  const touchPointer = !!(window.matchMedia &&
+    window.matchMedia("(hover: none), (pointer: coarse)").matches);
+  const handoffKey = "zynayush-page-handoff-v1";
+
+  /* Scoped styles keep the existing themes and page layout intact. */
+  if (!document.getElementById("site-interaction-polish-styles")) {
+    const style = document.createElement("style");
+    style.id = "site-interaction-polish-styles";
+    style.textContent = [
+      ".site-sidebar{transform-origin:0 var(--site-menu-origin-y,50vh);scale:.985 .97;transition:scale .24s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}",
+      ".site-sidebar.is-open{scale:1 1}",
+      ".site-search-dialog{opacity:0;transform:translateY(-9px) scale(.985);transition:opacity .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)}",
+      ".site-search-overlay:not([hidden]) .site-search-dialog{opacity:1;transform:translateY(0) scale(1)}",
+      ".site-progress-active{position:relative!important}",
+      ".site-progress-indicator{position:absolute;z-index:8;top:8px;right:8px;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:siteProgressSpin .72s linear infinite;pointer-events:none}",
+      "@keyframes siteProgressSpin{to{transform:rotate(360deg)}}",
+      ".project-card[data-doc-url]{position:relative}.tap-pill-guide{position:absolute;z-index:7;top:10px;right:10px;padding:5px 8px;border:1px solid var(--cyan,#49bfff);border-radius:999px;background:var(--panel,#061326);color:var(--cyan,#49bfff);font:800 9px/1 var(--body, sans-serif);letter-spacing:.08em;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}",
+      ".project-card.velocity-tilt-active:hover{transform:perspective(900px) rotateX(var(--site-tilt-x,0deg)) rotateY(var(--site-tilt-y,0deg)) translateY(-3px)!important;transform-style:preserve-3d}",
+      ".site-toggle-squash{animation:siteToggleSquash .24s cubic-bezier(.2,.8,.2,1)}",
+      "@keyframes siteToggleSquash{0%,100%{scale:1}42%{scale:.91 1.06}72%{scale:1.035 .97}}",
+      ".site-handoff-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:start center;padding:calc(82px + env(safe-area-inset-top)) 18px 24px;background:var(--bg,#020818);pointer-events:none;opacity:1;transition:opacity .14s ease}",
+      ".site-handoff-overlay.is-exiting{opacity:0}",
+      ".site-handoff-shell{width:min(1040px,100%);display:grid;gap:15px}",
+      ".site-handoff-shape{border:1px solid var(--line,rgba(150,170,190,.16));border-radius:10px;background:linear-gradient(105deg,var(--panel2,#0a1d34) 25%,rgba(130,170,200,.17) 42%,var(--panel2,#0a1d34) 62%);background-size:220% 100%;animation:siteHandoffShimmer 1.15s linear infinite}",
+      ".site-handoff-heading{height:18px;width:min(310px,48%)}",
+      ".site-handoff-hero{height:clamp(105px,22vh,190px);width:100%;border-radius:14px}",
+      ".site-handoff-copy{height:12px;width:68%;max-width:580px}",
+      ".site-handoff-copy.short{width:43%;max-width:360px}",
+      ".site-handoff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}",
+      ".site-handoff-card{height:clamp(92px,16vh,150px);border-radius:12px}",
+      "@keyframes siteHandoffShimmer{to{background-position-x:-220%}}",
+      "@media(min-width:901px) and (hover:hover) and (pointer:fine){.site-search-trigger{max-width:42px;overflow:hidden;justify-content:flex-start;transition:max-width .2s ease,gap .2s ease,padding .2s ease}.site-search-trigger .site-search-trigger-label,.site-search-trigger kbd{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .2s ease,opacity .16s ease}.site-search-trigger:hover,.site-search-trigger:focus-visible{max-width:155px;gap:7px;padding-left:10px;padding-right:10px}.site-search-trigger:hover .site-search-trigger-label,.site-search-trigger:focus-visible .site-search-trigger-label{max-width:76px;opacity:1}.site-search-trigger:hover kbd,.site-search-trigger:focus-visible kbd{max-width:48px;opacity:1}}",
+      "@media(hover:hover) and (pointer:fine){.site-magnetic-ready{transition:translate .18s cubic-bezier(.2,.8,.2,1),transform .2s ease}}",
+      "@media(hover:none),(pointer:coarse){.tap-pill-guide{display:inline-flex}.project-card.velocity-tilt-active{transform:none!important}}",
+      "@media(max-width:600px){.site-handoff-overlay{padding-top:calc(70px + env(safe-area-inset-top))}.site-handoff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.site-handoff-card{height:100px}}",
+      "@media(prefers-reduced-motion:reduce){.site-sidebar{scale:1!important;transition:none!important}.site-search-dialog{opacity:1!important;transform:none!important;transition:none!important}.site-progress-indicator,.site-handoff-shape,.site-toggle-squash{animation:none!important}.site-magnetic-ready{transition:none!important}.project-card.velocity-tilt-active:hover{transform:none!important}}"
+    ].join("\n");
+    document.head.appendChild(style);
+  }
+
+  /* Open the drawer from the menu button's actual vertical position. */
+  const menuButton = document.querySelector("[data-sidebar-open]");
+  const sidebar = document.getElementById("site-sidebar");
+  if (menuButton && sidebar) {
+    const setMenuOrigin = () => {
+      const rect = menuButton.getBoundingClientRect();
+      sidebar.style.setProperty("--site-menu-origin-y", Math.round(rect.top + rect.height / 2) + "px");
+    };
+    menuButton.addEventListener("pointerdown", setMenuOrigin, { passive: true });
+    menuButton.addEventListener("pointerenter", setMenuOrigin, { passive: true });
+    menuButton.addEventListener("focus", setMenuOrigin);
+    setMenuOrigin();
+  }
+
+  /* A compact squash response for actual toggle controls, not ordinary links. */
+  const toggleTimers = new WeakMap();
+  document.addEventListener("click", event => {
+    const toggle = event.target.closest("[data-theme-toggle],.theme-toggle,[role='switch']");
+    if (!toggle) return;
+    const priorTimer = toggleTimers.get(toggle);
+    if (priorTimer) window.clearTimeout(priorTimer);
+    toggle.classList.remove("site-toggle-squash");
+    void toggle.offsetWidth;
+    toggle.classList.add("site-toggle-squash");
+    toggleTimers.set(toggle, window.setTimeout(() => {
+      toggle.classList.remove("site-toggle-squash");
+      toggleTimers.delete(toggle);
+    }, 260));
+  }, true);
+
+  /* Magnetic movement is limited to prominent controls on desktop pointers. */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".pixel-btn,.discussion-button,.site-search-trigger,.nav-github,.site-header>.sidebar-open").forEach(element => {
+      element.classList.add("site-magnetic-ready");
+      element.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        const rect = element.getBoundingClientRect();
+        const dx = ((event.clientX - rect.left) / Math.max(1, rect.width) - .5) * 5;
+        const dy = ((event.clientY - rect.top) / Math.max(1, rect.height) - .5) * 4;
+        element.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px";
+      });
+      const reset = () => { element.style.translate = ""; };
+      element.addEventListener("pointerleave", reset);
+      element.addEventListener("blur", reset);
+    });
+  }
+
+  /* Velocity-aware tilt is intentionally subtle and never runs on touch screens. */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
+      let previousX = 0;
+      let previousY = 0;
+      let previousTime = 0;
+      card.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const now = performance.now();
+        const elapsed = previousTime ? Math.max(1, now - previousTime) : 16;
+        const velocity = previousTime ? Math.min(1, Math.hypot(event.clientX - previousX, event.clientY - previousY) / elapsed / 2.8) : 0;
+        const strength = 2.1 + velocity * 2.4;
+        const horizontal = (event.clientX - rect.left) / Math.max(1, rect.width) - .5;
+        const vertical = (event.clientY - rect.top) / Math.max(1, rect.height) - .5;
+        card.style.setProperty("--site-tilt-x", (-vertical * strength).toFixed(2) + "deg");
+        card.style.setProperty("--site-tilt-y", (horizontal * strength).toFixed(2) + "deg");
+        card.classList.add("velocity-tilt-active");
+        previousX = event.clientX;
+        previousY = event.clientY;
+        previousTime = now;
+      });
+      const resetTilt = () => {
+        card.classList.remove("velocity-tilt-active");
+        card.style.removeProperty("--site-tilt-x");
+        card.style.removeProperty("--site-tilt-y");
+        previousTime = 0;
+      };
+      card.addEventListener("pointerleave", resetTilt);
+      card.addEventListener("blur", resetTilt);
+    });
+  }
+
+  /* One mobile hint teaches that the project tiles are tappable without cluttering every card. */
+  if (touchPointer) {
+    const firstCard = document.querySelector(".project-card[data-doc-url]");
+    if (firstCard && !firstCard.querySelector(".tap-pill-guide")) {
+      const pill = document.createElement("span");
+      pill.className = "tap-pill-guide";
+      pill.setAttribute("aria-hidden", "true");
+      pill.textContent = "TAP TO OPEN";
+      firstCard.appendChild(pill);
+    }
+  }
+
+  /* Same-origin navigation gets a brief skeleton handoff and a button progress state. */
+  const addProgressState = target => {
+    if (!target || target.querySelector(".site-progress-indicator")) return;
+    target.classList.add("site-progress-active");
+    const indicator = document.createElement("span");
+    indicator.className = "site-progress-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    target.appendChild(indicator);
+    const previousBusy = target.getAttribute("aria-busy");
+    target.setAttribute("aria-busy", "true");
+    window.setTimeout(() => {
+      indicator.remove();
+      target.classList.remove("site-progress-active");
+      if (previousBusy === null) target.removeAttribute("aria-busy");
+      else target.setAttribute("aria-busy", previousBusy);
+    }, 2600);
+  };
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    const card = !link && !event.target.closest("button") && event.target.closest(".project-card[data-doc-url]");
+    if (!link && !card) return;
+    if (link && (link.hasAttribute("download") || (link.target && link.target !== "_self"))) return;
+    const rawHref = link ? link.getAttribute("href") : card.getAttribute("data-doc-url");
+    if (!rawHref || rawHref.startsWith("#")) return;
+    let destination;
+    try { destination = new URL(rawHref, window.location.href); } catch (_) { return; }
+    if (destination.origin !== window.location.origin || destination.protocol !== window.location.protocol) return;
+    if (destination.pathname === window.location.pathname) return;
+    try { sessionStorage.setItem(handoffKey, String(Date.now())); } catch (_) {}
+    const progressTarget = link || card;
+    if (progressTarget.matches(".pixel-btn,.discussion-button,.nav-github,.sidebar-link,.site-search-results a,.project-card[data-doc-url]")) {
+      addProgressState(progressTarget);
+    }
+  }, true);
+
+  /* Only show the skeleton after an in-site navigation, never on a direct visit. */
+  try {
+    const handoffAt = Number(sessionStorage.getItem(handoffKey));
+    sessionStorage.removeItem(handoffKey);
+    if (handoffAt && Date.now() - handoffAt < 12000 && document.body) {
+      const overlay = document.createElement("div");
+      overlay.className = "site-handoff-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.innerHTML = '<div class="site-handoff-shell"><div class="site-handoff-shape site-handoff-heading"></div><div class="site-handoff-shape site-handoff-hero"></div><div class="site-handoff-shape site-handoff-copy"></div><div class="site-handoff-shape site-handoff-copy short"></div><div class="site-handoff-grid"><div class="site-handoff-shape site-handoff-card"></div><div class="site-handoff-shape site-handoff-card"></div><div class="site-handoff-shape site-handoff-card"></div></div></div>';
+      document.body.appendChild(overlay);
+      const visibleFor = reduceMotion ? 90 : 260;
+      window.setTimeout(() => {
+        overlay.classList.add("is-exiting");
+        window.setTimeout(() => overlay.remove(), reduceMotion ? 0 : 150);
+      }, visibleFor);
+    }
+  } catch (_) {}
+})();
