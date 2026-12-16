@@ -78,3 +78,183 @@ blockquote p:first-child{text-indent:.12em}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Unified interaction refinements — based on both design checklists. */
+:root{
+  --ds-ease-enter:cubic-bezier(.16,1,.3,1);
+  --ds-ease-exit:cubic-bezier(.4,0,1,1);
+  --ds-ease-move:cubic-bezier(.45,0,.55,1);
+  --ds-time-quick:110ms;
+  --ds-time-control:180ms;
+  --ds-time-panel:210ms;
+  --ds-time-group:360ms;
+  --ds-motion-shadow:0 15px 34px color-mix(in srgb,var(--cyan) 20%,transparent);
+}
+/* Keep horizontal overflow inside code and data surfaces, never on the page. */
+html,body{width:100%;max-width:100%;overflow-x:clip!important;overscroll-behavior-x:none}
+body{min-height:100svh;min-height:100dvh}
+main,.wrap,.hero,.section,.project-grid,.doc-wrap,.doc-content,.community-wrap,
+.comments-section,.updates-list{min-width:0;max-width:100%}
+pre,.doc-code,.code-block,.doc-table{overscroll-behavior-x:contain}
+/* Short, compositor-friendly transitions; never start from scale(0). */
+:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,
+.nav-github,.site-search-trigger,.sidebar-open,.theme-toggle,.backtop-float,
+.sidebar-close,.bug-report-close,.translate-page-button){
+  min-height:44px;
+  transform-origin:center;
+  backface-visibility:hidden;
+}
+:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,
+.nav-github,.site-search-trigger,.sidebar-open,.theme-toggle,.backtop-float,
+.sidebar-close,.bug-report-close,.translate-page-button){
+  transition:transform var(--ds-time-control) var(--ds-ease-move),
+    scale var(--ds-time-quick) var(--ds-ease-enter),
+    background-color var(--ds-time-control) var(--ds-ease-move),
+    border-color var(--ds-time-control) var(--ds-ease-move),
+    box-shadow var(--ds-time-control) var(--ds-ease-move),
+    color var(--ds-time-control) var(--ds-ease-move)!important;
+}
+:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,
+.translate-page-button){display:inline-flex;align-items:center;justify-content:center}
+:where(.site-header nav button,.theme-toggle,.sidebar-close,.sidebar-open,
+.site-search-trigger,.site-search-close,.bug-report-close,.backtop-float,
+.translate-page-button){min-width:44px;min-height:44px}
+.ds-pointer-pressed{scale:.97!important;transition:scale 90ms var(--ds-ease-enter)!important}
+:where(button,a,[role=button]){touch-action:manipulation}
+:where(button,a,[role=button]):focus-visible{
+  outline:3px solid var(--ds-focus)!important;outline-offset:3px!important;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--ds-focus) 22%,transparent)!important;
+}
+/* Action language remains explicit; status values keep their place instead of swapping widths. */
+.status-items b,.number,[data-counter],[data-count],.site-progress-indicator{
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1;
+}
+:where(.status-items b,.number,[data-counter],[data-count],code,kbd,
+.site-search-footer,.site-language-bar small){animation:none!important;transition:none!important}
+.site-progress-active{contain:layout style}
+.site-progress-indicator{inset-inline-end:8px}
+/* Lift cards on a shallow arc and deepen their accent-tinted shadow while elevated. */
+.project-card,.community-card,.discussion-card,.discussion-fallback-card,.faq-item,
+.update-card,.updates-note,.doc-note,.about-grid article,.docs-index-card{
+  transform-origin:center;
+  backface-visibility:hidden;
+  transition:transform var(--ds-time-control) var(--ds-ease-move),
+    scale var(--ds-time-control) var(--ds-ease-move),
+    box-shadow var(--ds-time-control) var(--ds-ease-move),
+    border-color var(--ds-time-control) var(--ds-ease-move),
+    background-position 240ms var(--ds-ease-move)!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .pixel-btn:hover,.doc-actions a:hover,.discussion-button:hover,.disclaimer-accept:hover,
+  .discord-join:hover,.translate-page-button:hover{
+    transform:translate3d(0,-1px,0) rotate(-.08deg)!important;
+  }
+  .project-card:hover,.community-card:hover,.discussion-card:hover,.faq-item:hover,
+  .update-card:hover,.docs-index-card:hover{
+    transform:translate3d(0,-3px,0) rotate(-.12deg)!important;
+    scale:1.006;
+    box-shadow:var(--ds-motion-shadow)!important;
+  }
+  /* Hovering a parent nudges its label/icon child, not the entire layout. */
+  .sidebar-link:hover>span,.sidebar-link:focus-visible>span{
+    transform:translate3d(2px,0,0);
+  }
+  .sidebar-link>span{display:inline-block;transition:transform 150ms var(--ds-ease-move)}
+}
+/* Tooltip content is deliberately static; frequent controls and keyboard focus don't pulse. */
+[role=tooltip],[data-tooltip],[data-tooltip-content]{
+  animation:none!important;transition:none!important;transform:none!important;
+}
+:where(.theme-toggle,.sidebar-close,.sidebar-open,.site-search-close,
+.backtop-float,.bug-report-close){
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+:where(.theme-toggle-icon,.sidebar-open>span:first-child,
+.site-search-trigger>span:first-child,.site-search-close,.sidebar-close,
+.backtop-float,.bug-report-close){
+  filter:drop-shadow(0 1px 2px var(--ds-accent-shadow));
+}
+/* Group entrances remain one composition; the sidebar keeps its concise stagger. */
+@keyframes ds-group-fade-refined{
+  from{opacity:0;transform:translate3d(0,7px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.project-grid,.status-inner,.community-wrap,.comments-section,.updates-list{
+  animation:ds-group-fade-refined var(--ds-time-group) var(--ds-ease-enter) both!important;
+}
+html.motion-ready .project-grid>.project-card.motion-reveal,
+html.motion-ready .updates-list>.update-card.motion-reveal{
+  opacity:1!important;transform:none!important;transition:none!important;
+}
+.site-sidebar{height:100svh;height:100dvh;max-height:100dvh;overscroll-behavior:contain}
+#site-sidebar{transform-origin:var(--site-menu-origin-x,0px) var(--site-menu-origin-y,50vh)!important;
+  transition:transform var(--ds-time-panel) var(--ds-ease-move),visibility var(--ds-time-panel) linear!important}
+.site-sidebar.is-open .sidebar-link{animation:sidebarItemIn 180ms var(--ds-ease-enter) both}
+.site-sidebar.is-open .sidebar-link:nth-of-type(2){animation-delay:20ms}
+.site-sidebar.is-open .sidebar-link:nth-of-type(3){animation-delay:38ms}
+.site-sidebar.is-open .sidebar-link:nth-of-type(4){animation-delay:56ms}
+.site-sidebar.is-open .sidebar-link:nth-of-type(5){animation-delay:74ms}
+.site-sidebar.is-open .sidebar-link:nth-of-type(6){animation-delay:92ms}
+/* Search and bug-report panels open from the control that invoked them and exit cleanly. */
+#site-search-overlay{min-height:100svh;min-height:100dvh;opacity:1;transition:opacity 150ms var(--ds-ease-exit)}
+#site-search-overlay .site-search-dialog{transform-origin:var(--ds-popover-origin,50% 0%)}
+#site-search-overlay.is-closing{opacity:0;pointer-events:none}
+#site-search-overlay.is-closing .site-search-dialog{
+  opacity:0!important;transform:translate3d(0,6px,0) scale(.985)!important;
+  transition:opacity 130ms var(--ds-ease-exit),transform 150ms var(--ds-ease-exit)!important;
+}
+#bug-report-panel{min-height:100svh;min-height:100dvh;opacity:1;transition:opacity 150ms var(--ds-ease-exit)}
+#bug-report-panel .bug-report-panel{
+  transform-origin:var(--ds-popover-origin,50% 50%);
+  animation:ds-panel-entry 180ms var(--ds-ease-enter) both;
+}
+@keyframes ds-panel-entry{
+  from{opacity:0;transform:translate3d(0,6px,0) scale(.985)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+#bug-report-panel.is-closing{opacity:0;pointer-events:none}
+#bug-report-panel.is-closing .bug-report-panel{
+  opacity:0;transform:translate3d(0,6px,0) scale(.985);
+  transition:opacity 130ms var(--ds-ease-exit),transform 150ms var(--ds-ease-exit);
+  animation:none;
+}
+/* Native popovers receive an origin-aware, non-zero entrance. Tooltips stay static above. */
+[popover]{
+  opacity:0;transform:translate3d(0,6px,0) scale(.985);
+  transform-origin:var(--ds-popover-origin,50% 0%);
+  transition:opacity 150ms var(--ds-ease-enter),transform 180ms var(--ds-ease-enter);
+}
+[popover]:popover-open{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@starting-style{
+  [popover]:popover-open{opacity:0;transform:translate3d(0,6px,0) scale(.985)}
+}
+@media(hover:none),(pointer:coarse){
+  .project-card:hover,.community-card:hover,.discussion-card:hover,.faq-item:hover,
+  .update-card:hover,.docs-index-card:hover{
+    transform:none!important;scale:1!important;box-shadow:var(--ds-panel-shadow)!important;
+    background-position:0 50%!important;
+  }
+  .pixel-btn:hover,.doc-actions a:hover,.discussion-button:hover,.disclaimer-accept:hover,
+  .discord-join:hover,.translate-page-button:hover,.site-header>.sidebar-open:hover,
+  .site-header .theme-toggle:hover,.backtop-float:hover,.bug-choice:hover{
+    transform:none!important;scale:1!important;filter:none!important;
+  }
+  .theme-toggle:hover .theme-toggle-icon,.logo:hover .logo-skin-head,
+  .sidebar-link:hover>span{transform:none!important}
+}
+@media(max-width:600px){
+  .hero-actions{display:flex;flex-wrap:nowrap;gap:7px}
+  .hero-actions>.pixel-btn{min-width:0;flex:1 1 0;padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #site-sidebar,#site-search-overlay,#site-search-overlay .site-search-dialog,
+  #bug-report-panel,#bug-report-panel .bug-report-panel,[popover],
+  .ds-pointer-pressed{transition:none!important;animation:none!important;transform:none!important;scale:1!important}
+  .ds-pointer-pressed{scale:1!important}
+  .project-card,.community-card,.discussion-card,.faq-item,.update-card,.docs-index-card{
+    transition:none!important;transform:none!important;scale:1!important;
+  }
+}
