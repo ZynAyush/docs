@@ -191,6 +191,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   const bugClose = document.querySelector("[data-bug-close]");
   let previousFocus = null;
   let bugCloseTimer = 0;
+  const prefersReducedMotionForBug = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const openBugPanel = trigger => {
     if (!bugPanel || !bugGithub) return;
     if (bugCloseTimer) window.clearTimeout(bugCloseTimer);
@@ -214,7 +215,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       bugCloseTimer = 0;
       if (previousFocus && previousFocus.focus) previousFocus.focus();
     };
-    if (reduceMotion()) finishClose();
+    if (prefersReducedMotionForBug()) finishClose();
     else {
       bugPanel.classList.add("is-closing");
       bugCloseTimer = window.setTimeout(finishClose, 155);
@@ -332,6 +333,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     });
   };
   let searchCloseTimer = 0;
+  const prefersReducedMotionForSearch = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const open = () => {
     if (searchCloseTimer) window.clearTimeout(searchCloseTimer);
     searchCloseTimer = 0;
@@ -351,7 +353,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
     };
     document.documentElement.classList.remove("site-search-open");
-    if (reduceMotion()) finishClose();
+    if (prefersReducedMotionForSearch()) finishClose();
     else {
       overlay.classList.add("is-closing");
       searchCloseTimer = window.setTimeout(finishClose, 155);
