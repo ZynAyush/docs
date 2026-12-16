@@ -1,0 +1,80 @@
+/* ZynAyush design system — shared final layer. Theme colors remain owned by theme.js/style.css. */
+:root{
+  --ds-ease:cubic-bezier(.2,.75,.25,1);
+  --ds-fast:160ms;
+  --ds-medium:260ms;
+  --ds-line:color-mix(in srgb,var(--line) 48%,transparent);
+  --ds-accent-wash:color-mix(in srgb,var(--cyan) 10%,var(--panel));
+  --ds-accent-soft:color-mix(in srgb,var(--cyan) 18%,transparent);
+  --ds-accent-shadow:color-mix(in srgb,var(--cyan) 22%,transparent);
+  --ds-panel-shadow:0 12px 32px color-mix(in srgb,var(--cyan) 13%,transparent);
+  --ds-focus:var(--cyan);
+}
+html{max-width:100%;overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{max-width:100%;min-height:100svh;overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+main,.wrap,.site-header,.footer-inner,.doc-wrap,.doc-content,.project-grid,.hero,.section{min-width:0;max-width:100%}
+img,svg,video,iframe,canvas{max-width:100%}
+/* Reduce decorative rule density; keep boundaries readable instead of removing structure. */
+.site-header,.site-footer,.doc-top,.doc-hero,.doc-section,.project-card,.project-visual,.community-card,.community-card-top,.community-card-bottom,.discussion-card,.faq-item,.update-card,.updates-note,.doc-table th,.doc-table td,.about-grid article,.docs-index-card,.site-language-bar{
+  border-color:var(--ds-line)!important;
+}
+.project-card,.community-card,.discussion-card,.discussion-fallback-card,.faq-item,.update-card,.updates-note,.doc-note,.about-grid article,.docs-index-card{
+  box-shadow:var(--ds-panel-shadow)!important;
+  background-image:linear-gradient(135deg,var(--ds-accent-wash),var(--panel))!important;
+  background-size:165% 165%;background-position:0 50%;
+  transition:transform var(--ds-medium) var(--ds-ease),box-shadow var(--ds-medium) var(--ds-ease),border-color var(--ds-medium) var(--ds-ease),background-position 360ms var(--ds-ease);
+}
+.project-card:hover,.community-card:hover,.faq-item:hover,.update-card:hover{background-position:100% 50%;box-shadow:0 16px 38px var(--ds-accent-shadow)!important}
+.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.nav-github,.site-search-trigger,.sidebar-open,.theme-toggle,.backtop-float{
+  white-space:nowrap;overflow-wrap:normal;max-width:100%;transition:transform var(--ds-fast) var(--ds-ease),background-color var(--ds-medium) var(--ds-ease),border-color var(--ds-medium) var(--ds-ease),box-shadow var(--ds-medium) var(--ds-ease),color var(--ds-medium) var(--ds-ease);
+}
+.hero-actions,.doc-actions,.card-links,.update-links{align-items:center}
+.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join{font-weight:700;letter-spacing:.015em}
+.pixel-btn.primary,.discussion-button,.disclaimer-accept,.discord-join{box-shadow:0 7px 20px var(--ds-accent-shadow)}
+/* Keep small labels legible and medium-weight across the archive. */
+.eyebrow,.visual-label,.visual-code,.tags span,.number,.card-links,.status-items span,.footer-inner>span,.site-language-bar small,.doc-tags span,.doc-table th,.doc-footer,.sidebar-section-label,.sidebar-kicker,.disclaimer-kicker,.bug-panel-kicker,.discussion-kicker{
+  font-size:max(10px,.72rem)!important;font-weight:650!important;line-height:1.45;letter-spacing:.015em;
+}
+small,.disclaimer-note,.bug-panel-footnote{font-size:max(11px,.75rem)!important;font-weight:550;line-height:1.5}
+.hero-desc,.project-info p,.community-copy>p:not(.eyebrow),.community-card-main p,.doc-section p,.doc-section li,.faq-item p,.faq-item li,.comments-intro{
+  font-size:max(15px,1em);font-weight:500;line-height:1.65;
+}
+/* Code uses a mono face with the OpenType slashed-zero feature where available. */
+code,pre,kbd,samp,.doc-code,.code-block,.code-inline{
+  font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace!important;
+  font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;
+}
+pre,.doc-code,.code-block{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;white-space:pre;overflow-wrap:normal}
+.doc-table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+/* Highlights use one strong accent tint; headings remain readable in every theme. */
+mark,.text-highlight,.highlight{background:var(--ds-accent-soft);color:var(--white);border-bottom:2px solid var(--cyan);border-radius:.2em;padding:.04em .22em}
+.cyan{color:var(--cyan);text-shadow:0 0 .65em var(--ds-accent-shadow)}
+::selection{background:var(--ds-accent-soft);color:var(--white)}
+/* Hang quotation marks outside the text measure instead of indenting the whole quote. */
+blockquote{position:relative;margin:1.4em 0;padding:.15em 0 .15em clamp(24px,4vw,42px);border-inline-start:3px solid var(--cyan);quotes:"“" "”" "‘" "’";hanging-punctuation:first}
+blockquote::before{content:open-quote;position:absolute;inset-inline-start:0;top:-.2em;color:var(--cyan);font-size:2.8em;font-weight:800;line-height:1}
+blockquote p:first-child{text-indent:.12em}
+/* Full-screen surfaces account for mobile browser chrome. */
+.disclaimer-overlay,.bug-report-overlay,.site-sidebar-backdrop,.site-handoff-overlay,.site-search-overlay,.site-search-backdrop{min-height:100svh}
+.site-sidebar{max-height:100svh;max-height:100dvh;overscroll-behavior:contain}
+/* A section fades as one visual group; children do not compete with staggered fades. */
+@keyframes ds-group-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.project-grid,.status-inner,.community-wrap,.comments-section,.updates-list{animation:ds-group-fade 540ms var(--ds-ease) both}
+.project-grid>.project-card{animation:none!important}
+/* Preserve and strengthen the keyboard focus ring. Never suppress :focus-visible. */
+:where(a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible{
+  outline:3px solid var(--ds-focus)!important;outline-offset:3px!important;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--ds-focus) 22%,transparent)!important;
+}
+@media(max-width:600px){
+  .hero-actions{display:flex;flex-wrap:nowrap;gap:8px}
+  .hero-actions>.pixel-btn{flex:1 1 0;min-width:0;padding-inline:9px;text-align:center;font-size:10px}
+  .project-card,.project-info{min-width:0}
+  .card-links{row-gap:10px}
+}
+@media(max-width:360px){.hero-actions{flex-wrap:wrap}.hero-actions>.pixel-btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
