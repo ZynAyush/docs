@@ -409,3 +409,154 @@ html[data-theme="light"] .doc-section p,html[data-theme="light"] .doc-section li
 html[data-theme="light"] .doc-note,html[data-theme="light"] .updates-note{color:#385569!important}
 body.homepage .project-card .project-info{background:transparent!important}
 html[data-theme="light"] body.homepage .project-card .project-info{background:transparent!important;color:#173246!important}
+
+
+/* Final 10-point surface pass: concentric geometry, perceptual color and viewport-safe overlays. */
+:root{
+  /* Compatibility values are the fallback; modern browsers upgrade these below. */
+  --ds-radius-shell:14px;
+  --ds-radius-inset:calc(var(--ds-radius-shell) - 2px);
+  --ds-line:rgba(73,191,255,.24);
+  --ds-alpha-border:rgba(73,191,255,.22);
+  --ds-dark-elevation:0 10px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035);
+  --ds-light-elevation:0 5px 18px rgba(22,48,67,.07);
+  --ds-blend-wash:rgba(5,24,42,.18);
+  --ds-mask-edge:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+}
+/* Upgrade translucent borders using perceptual mixing when supported. */
+@supports (color:color-mix(in oklab,white,black)){
+ :root{
+  --ds-line:color-mix(in oklab,var(--line) 64%,transparent);
+  --ds-alpha-border:color-mix(in oklab,var(--cyan) 24%,transparent);
+ }
+}
+/* Perceptual palettes retain the site's cyan/blue identity across all three themes. */
+@supports (color:oklch(50% .1 230)){
+ :root{
+  --ds-line:oklch(58% .045 235 / .34);
+  --ds-alpha-border:oklch(78% .12 225 / .25);
+ }
+ html[data-theme="dark"]{
+  --bg:oklch(12% .026 248);
+  --panel:oklch(17% .032 246);
+  --panel2:oklch(21% .038 241);
+  --line:oklch(37% .055 235);
+  --cyan:oklch(82% .135 225);
+  --blue:oklch(58% .145 235);
+  --gold:oklch(84% .105 82);
+  --white:oklch(96% .014 225);
+  --muted:oklch(76% .035 230);
+  --ds-line:oklch(65% .075 228 / .25);
+  --ds-accent-soft:oklch(78% .13 225 / .14);
+  --ds-accent-shadow:oklch(72% .14 225 / .18);
+ }
+ html[data-theme="light"]{
+  --bg:oklch(97% .009 235);
+  --panel:oklch(99% .004 235);
+  --panel2:oklch(94% .014 232);
+  --line:oklch(83% .025 232);
+  --cyan:oklch(51% .12 230);
+  --blue:oklch(45% .13 236);
+  --gold:oklch(52% .105 78);
+  --white:oklch(24% .035 242);
+  --muted:oklch(48% .035 235);
+  --ds-copy:oklch(39% .035 238);
+  --ds-line:oklch(76% .025 232 / .78);
+  --ds-accent-soft:oklch(55% .12 230 / .12);
+  --ds-accent-shadow:oklch(52% .1 230 / .12);
+ }
+ html[data-theme="oled"]{
+  --bg:oklch(0% 0 0);
+  --panel:oklch(8% .012 240);
+  --panel2:oklch(12% .018 238);
+  --line:oklch(26% .025 236);
+  --cyan:oklch(84% .13 225);
+  --blue:oklch(60% .14 232);
+  --gold:oklch(85% .1 82);
+  --white:oklch(97% .008 230);
+  --muted:oklch(72% .025 230);
+  --ds-line:oklch(62% .055 230 / .24);
+ }
+}
+/* Concentric corners: nested media and content inset by the shell's padding/border. */
+body.homepage .project-card,.hero-product-feature,.project-visual-icon{border-radius:var(--ds-radius-shell)!important}
+body.homepage .project-info{border-radius:var(--ds-radius-inset)!important}
+body.homepage .hero-product-image,body.homepage .project-icon-real,body.homepage .project-icon-fallback{border-radius:var(--ds-radius-inset)!important}
+/* Explicit translucent outlines remain visible without turning into hard divider lines. */
+body.homepage .project-card,.hero-product-feature,.project-icon-real,.project-icon-fallback,
+.site-search-dialog,.bug-report-panel,.site-sidebar{
+ border-color:var(--ds-alpha-border)!important;
+}
+/* Matched stroke weight for the site's actual inline interface icons. */
+:where(.site-header,.site-sidebar,.site-footer,.card-links,.doc-actions,.hero-product-links,.site-search-trigger) svg{
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+ vector-effect:non-scaling-stroke;
+}
+:where(.site-header,.site-sidebar,.site-footer,.card-links,.doc-actions,.hero-product-links) svg[stroke-width="1"]{stroke-width:1.8}
+/* Softly mask the horizontal edge of the featured project image; the asset remains intact. */
+body.homepage .hero-product-image{
+ -webkit-mask-image:var(--ds-mask-edge);
+ mask-image:var(--ds-mask-edge);
+}
+@supports (mask-image:linear-gradient(#000,transparent)){
+ body.homepage .hero-product-image{mask-mode:alpha}
+}
+/* Give dark surfaces separation with a restrained ambient shadow and inset highlight. */
+html[data-theme="dark"] body.homepage .project-card,
+html[data-theme="dark"] .community-card,html[data-theme="dark"] .discussion-card,
+html[data-theme="dark"] .faq-item,html[data-theme="dark"] .update-card,
+html[data-theme="dark"] .doc-note,html[data-theme="dark"] .docs-index-card{
+ box-shadow:var(--ds-dark-elevation)!important;
+}
+html[data-theme="light"] body.homepage .project-card,
+html[data-theme="light"] .community-card,html[data-theme="light"] .discussion-card,
+html[data-theme="light"] .faq-item,html[data-theme="light"] .update-card,
+html[data-theme="light"] .doc-note,html[data-theme="light"] .docs-index-card{
+ box-shadow:var(--ds-light-elevation)!important;
+}
+html[data-theme="oled"] body.homepage .project-card,
+html[data-theme="oled"] .community-card,html[data-theme="oled"] .discussion-card,
+html[data-theme="oled"] .faq-item,html[data-theme="oled"] .update-card,
+html[data-theme="oled"] .doc-note,html[data-theme="oled"] .docs-index-card{
+ box-shadow:0 0 0 1px rgba(255,255,255,.035),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+/* OKLCH gradients are progressively enhanced; the solid/rgb fallback remains above. */
+@supports (background:linear-gradient(135deg,oklch(20% .02 240),oklch(30% .04 230))){
+ html[data-theme="dark"] .shade{
+  background:linear-gradient(145deg,oklch(9% .025 248 / .34),oklch(11% .03 238 / .82))!important;
+ }
+ html[data-theme="light"] .shade{
+  background:linear-gradient(145deg,oklch(97% .01 235 / .12),oklch(95% .018 230 / .74))!important;
+ }
+ html[data-theme="oled"] .shade{
+  background:linear-gradient(145deg,oklch(0% 0 0 / .2),oklch(0% 0 0 / .88))!important;
+ }
+ body.homepage .hero-product-feature{
+  background:linear-gradient(135deg,oklch(25% .045 238 / .18),oklch(18% .03 248 / .08))!important;
+ }
+ html[data-theme="light"] body.homepage .hero-product-feature{
+  background:linear-gradient(135deg,oklch(96% .018 230 / .75),oklch(99% .006 230 / .35))!important;
+ }
+}
+/* Restrained multiply layer: merges a soft accent wash into the featured surface. */
+body.homepage .hero-product-feature{position:relative;isolation:isolate;overflow:hidden}
+body.homepage .hero-product-feature::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+ background:radial-gradient(ellipse at 18% 45%,var(--ds-blend-wash),transparent 70%);
+ mix-blend-mode:multiply;
+}
+body.homepage .hero-product-feature>*{position:relative;z-index:1}
+html[data-theme="light"] body.homepage .hero-product-feature::before{--ds-blend-wash:rgba(8,61,88,.12);opacity:.35}
+/* Dynamic viewport height follows the visible mobile browser area, with legacy fallback. */
+.disclaimer-overlay,.bug-report-overlay,.site-sidebar-backdrop,
+.site-handoff-overlay,.site-search-overlay,.site-search-backdrop{
+ height:100vh;height:100svh;height:100dvh;
+ min-height:100vh;min-height:100svh;min-height:100dvh;
+}
+.site-sidebar{height:100vh;height:100svh;height:100dvh;max-height:100dvh}
+@supports(height:100dvh){
+ .disclaimer-overlay,.bug-report-overlay,.site-sidebar-backdrop,.site-handoff-overlay,.site-search-overlay,.site-search-backdrop{height:100dvh;min-height:100dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ .theme-toggle-icon.ds-icon-swapping{animation:none!important;filter:none!important}
+}
