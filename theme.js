@@ -22,7 +22,7 @@
       const icon = button.querySelector(".theme-toggle-icon");
       button.setAttribute("aria-pressed", String(current !== "dark"));
       button.setAttribute("aria-label", "Current theme: " + current.toUpperCase() + ". Click to switch to " + next.toUpperCase() + " mode.");
-      button.setAttribute("title", current.toUpperCase() + " mode · next: " + next.toUpperCase());
+      button.setAttribute("title", current.toUpperCase() + " mode — next: " + next.toUpperCase());
       if (icon) {
         icon.textContent = icons[current];
         if (animateIcon && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
