@@ -41,6 +41,10 @@
   const setSidebar = (open, focus = false, returnFocus = false) => {
     if (!sidebar || !backdrop) return;
     cancelClose();
+    if (open && openButton) {
+      const origin = openButton.getBoundingClientRect();
+      root.style.setProperty("--sidebar-origin-y", Math.round(origin.top + origin.height / 2) + "px");
+    }
     sidebar.classList.toggle("is-open", open);
     sidebar.setAttribute("aria-hidden", String(!open));
     backdrop.hidden = !open;
@@ -390,3 +394,183 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
   document.head.appendChild(style);
 })();
 
+
+
+/* Subtle interaction layer: motion-safe feedback, navigation handoff, and responsive affordances. */
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  if (root.dataset.zynInteractionLayer === "ready") return;
+  root.dataset.zynInteractionLayer = "ready";
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)");
+  const coarsePointer = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)");
+  const motionAllowed = !(reduceMotion && reduceMotion.matches);
+
+  const style = document.createElement("style");
+  style.id = "zyn-interaction-layer-styles";
+  style.textContent = [
+    ".site-sidebar{transform-origin:0 var(--sidebar-origin-y,50vh)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s ease!important}",
+    ".site-sidebar:not(.is-open){transform:translate3d(-105%,0,0) scale(.975)!important}",
+    ".site-sidebar.is-open{transform:translate3d(0,0,0) scale(1)!important}",
+    ".ui-squash{scale:.965!important;transition:scale .12s ease!important}",
+    ".ui-magnetic{translate:var(--ui-magnetic-x,0px) var(--ui-magnetic-y,0px);transition:translate .18s cubic-bezier(.2,.8,.2,1),scale .12s ease;will-change:translate}",
+    ".project-card.ui-velocity-tilt{transform:perspective(950px) rotateX(var(--ui-tilt-x,0deg)) rotateY(var(--ui-tilt-y,0deg)) translateY(-3px)!important;transform-style:preserve-3d;transition:transform .12s ease,border-color .18s ease,box-shadow .18s ease}",
+    ".site-search-trigger.ui-search-expand{box-sizing:border-box;overflow:hidden;white-space:nowrap;flex:0 0 auto}",
+    "#site-navigation-progress{position:fixed;top:0;left:0;z-index:12050;width:0;height:3px;opacity:0;overflow:hidden;background:linear-gradient(90deg,#078bc6,#70ddff,#b6f4ff);box-shadow:0 0 12px #37caff88;transition:width .42s cubic-bezier(.2,.8,.2,1),opacity .18s ease;pointer-events:none}",
+    "#site-navigation-progress::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:zyn-nav-shimmer .9s linear infinite}",
+    "@keyframes zyn-nav-shimmer{to{transform:translateX(100%)}}",
+    ".ui-tap-pill{display:inline-flex!important;position:absolute;z-index:5;top:calc(100% + 6px);left:0;align-items:center;padding:5px 7px;border:1px solid rgba(112,221,255,.55);border-radius:999px;background:#061728;color:#bdefff;font:800 8px/1 var(--body,Arial,sans-serif);letter-spacing:.12em;box-shadow:0 5px 14px #0006;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease;pointer-events:none}",
+    ".ui-tap-pill.is-leaving{opacity:0;transform:translateY(-4px)}",
+    "@media(min-width:761px){.site-search-trigger.ui-search-expand{width:42px;min-width:42px;justify-content:flex-start;transition:width .2s ease}.site-search-trigger.ui-search-expand:is(:hover,:focus-visible,.is-expanded){width:116px}.site-search-trigger.ui-search-expand:not(:hover):not(:focus-visible):not(.is-expanded) .site-search-trigger-label,.site-search-trigger.ui-search-expand:not(:hover):not(:focus-visible):not(.is-expanded) kbd{opacity:0;pointer-events:none}.site-search-trigger.ui-search-expand .site-search-trigger-label,.site-search-trigger.ui-search-expand kbd{transition:opacity .14s ease}}",
+    "@media(max-width:900px){.site-header>.sidebar-open{position:relative!important}.site-sidebar{transform-origin:0 var(--sidebar-origin-y,50vh)!important}}",
+    "@media(prefers-reduced-motion:reduce){.ui-magnetic,.ui-squash,.project-card.ui-velocity-tilt,#site-navigation-progress,.ui-tap-pill{transition:none!important;animation:none!important}.project-card.ui-velocity-tilt{transform:none!important}#site-navigation-progress::after{animation:none!important}}"
+  ].join("\n");
+  document.head.appendChild(style);
+
+  /* Brief squash feedback on press; the underlying click action remains unchanged. */
+  const pressableSelector = "button,.pixel-btn,.nav-github,[role='button']";
+  const clearPressed = () => document.querySelectorAll(".ui-squash").forEach(el => el.classList.remove("ui-squash"));
+  document.addEventListener("pointerdown", event => {
+    const target = event.target && event.target.closest ? event.target.closest(pressableSelector) : null;
+    if (!target || target.disabled) return;
+    target.classList.add("ui-squash");
+  }, true);
+  document.addEventListener("pointerup", clearPressed, true);
+  document.addEventListener("pointercancel", clearPressed, true);
+  document.addEventListener("keyup", event => {
+    if (event.key === " " || event.key === "Enter") clearPressed();
+  }, true);
+  window.addEventListener("blur", clearPressed);
+
+  /* Magnetic response is limited to fine-pointer devices and respects reduced motion. */
+  if (motionAllowed && finePointer && finePointer.matches) {
+    document.querySelectorAll(".pixel-btn,.site-search-trigger,.nav-github,.theme-toggle,.sidebar-open,.backtop-float").forEach(el => {
+      el.classList.add("ui-magnetic");
+      el.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const rect = el.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / Math.max(1, rect.width) - .5;
+        const y = (event.clientY - rect.top) / Math.max(1, rect.height) - .5;
+        el.style.setProperty("--ui-magnetic-x", (x * 5).toFixed(1) + "px");
+        el.style.setProperty("--ui-magnetic-y", (y * 4).toFixed(1) + "px");
+      });
+      const reset = () => {
+        el.style.setProperty("--ui-magnetic-x", "0px");
+        el.style.setProperty("--ui-magnetic-y", "0px");
+      };
+      el.addEventListener("pointerleave", reset);
+      el.addEventListener("blur", reset);
+    });
+  }
+
+  /* Velocity-sensitive tilt for project cards; capped to keep text easy to read. */
+  if (motionAllowed && finePointer && finePointer.matches) {
+    document.querySelectorAll(".project-card").forEach(card => {
+      let lastX = 0;
+      let lastY = 0;
+      let lastTime = 0;
+      card.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        const now = performance.now();
+        const elapsed = Math.max(8, now - (lastTime || now));
+        const vx = (event.clientX - lastX) / elapsed;
+        const vy = (event.clientY - lastY) / elapsed;
+        const nx = ((event.clientX - rect.left) / Math.max(1, rect.width) - .5) * 2;
+        const ny = ((event.clientY - rect.top) / Math.max(1, rect.height) - .5) * 2;
+        const clamp = value => Math.max(-3.4, Math.min(3.4, value));
+        const tiltX = clamp((-ny * 2.2) - Math.max(-1, Math.min(1, vy * 1.1)));
+        const tiltY = clamp((nx * 2.2) + Math.max(-1, Math.min(1, vx * 1.1)));
+        card.style.setProperty("--ui-tilt-x", tiltX.toFixed(2) + "deg");
+        card.style.setProperty("--ui-tilt-y", tiltY.toFixed(2) + "deg");
+        card.classList.add("ui-velocity-tilt");
+        lastX = event.clientX;
+        lastY = event.clientY;
+        lastTime = now;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("ui-velocity-tilt");
+        card.style.removeProperty("--ui-tilt-x");
+        card.style.removeProperty("--ui-tilt-y");
+        lastTime = 0;
+      });
+    });
+  }
+
+  /* Expand the existing search trigger on desktop hover or keyboard focus. */
+  const searchTrigger = document.querySelector(".site-search-trigger");
+  if (searchTrigger) {
+    searchTrigger.classList.add("ui-search-expand");
+    searchTrigger.addEventListener("focus", () => searchTrigger.classList.add("is-expanded"));
+    searchTrigger.addEventListener("blur", () => searchTrigger.classList.remove("is-expanded"));
+  }
+
+  /* First-use mobile menu hint. It disappears on tap or after a short interval. */
+  const menuButton = document.querySelector("[data-sidebar-open]");
+  if (menuButton && coarsePointer && coarsePointer.matches) {
+    let guideSeen = false;
+    try { guideSeen = localStorage.getItem("zynayush-tap-guide-dismissed-v1") === "yes"; } catch (_) {}
+    if (!guideSeen) {
+      const pill = document.createElement("span");
+      pill.className = "ui-tap-pill";
+      pill.setAttribute("aria-hidden", "true");
+      pill.textContent = "TAP";
+      menuButton.appendChild(pill);
+      let guideTimer = window.setTimeout(dismissGuide, 4200);
+      function dismissGuide() {
+        if (!pill.isConnected) return;
+        window.clearTimeout(guideTimer);
+        pill.classList.add("is-leaving");
+        try { localStorage.setItem("zynayush-tap-guide-dismissed-v1", "yes"); } catch (_) {}
+        window.setTimeout(() => pill.remove(), 260);
+      }
+      menuButton.addEventListener("click", dismissGuide, { once: true });
+    }
+  }
+
+  /* Non-blocking navigation handoff shimmer for internal page changes. */
+  const progress = document.createElement("div");
+  progress.id = "site-navigation-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+  let progressStarted = false;
+  const startProgress = () => {
+    if (progressStarted) return;
+    progressStarted = true;
+    progress.style.opacity = "1";
+    progress.style.width = "24%";
+    root.classList.add("ui-navigation-pending");
+    window.requestAnimationFrame(() => { progress.style.width = "76%"; });
+    window.setTimeout(() => {
+      if (progressStarted) progress.style.width = "91%";
+    }, 360);
+  };
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (anchor) {
+      if (anchor.target === "_blank" || anchor.hasAttribute("download") || anchor.closest("[data-bug-report]")) return;
+      let destination;
+      try { destination = new URL(anchor.href, window.location.href); } catch (_) { return; }
+      if (destination.origin !== window.location.origin) return;
+      if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+      startProgress();
+      return;
+    }
+    const card = event.target && event.target.closest ? event.target.closest(".project-card[data-doc-url]") : null;
+    if (card && !event.target.closest("a,button")) startProgress();
+  }, true);
+  document.addEventListener("keydown", event => {
+    if ((event.key === "Enter" || event.key === " ") && event.target && event.target.matches && event.target.matches(".project-card[data-doc-url]")) {
+      startProgress();
+    }
+  }, true);
+  window.addEventListener("pagehide", () => {
+    if (progressStarted) {
+      progress.style.width = "100%";
+      progress.style.opacity = "1";
+    }
+  });
+})();
