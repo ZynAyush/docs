@@ -884,3 +884,7 @@ details.faq-item[open]>summary::after{content:"−";transform:rotate(180deg);bac
  .updates-list>.update-card:nth-child(6){animation-delay:160ms!important}
  .docs-index-grid>.docs-index-card,.about-grid>article,.comments-section .discussion-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
 }
+
+
+/* The hero glow is decorative and must not extend the page's horizontal scroll area. */
+body.homepage .hero{overflow-x:clip}
