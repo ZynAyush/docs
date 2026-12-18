@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
 /* ZynAyush design system — shared final layer. Theme colors remain owned by theme.js/style.css. */
 :root{
   --ds-ease:cubic-bezier(.2,.75,.25,1);
@@ -773,3 +774,113 @@ html[data-theme="light"] .docs-index-open{color:#087da8!important;border-color:r
 }
 @media(hover:none),(pointer:coarse){.site-header .nav-github:hover,.sidebar-link:hover,.docs-index-card:hover .docs-index-open{background:transparent!important;filter:none!important}}
 @media(prefers-reduced-motion:reduce){.sidebar-link,.nav-github,.docs-index-card,.docs-index-open{animation:none!important;transition:none!important}}
+
+
+/* ZynAyush UI system v2 — restrained motion, clear type, authentic product surfaces. */
+:root{
+  --ui-ease-move:cubic-bezier(.22,.68,.24,1);--ui-ease-enter:cubic-bezier(.16,1,.3,1);--ui-ease-exit:cubic-bezier(.4,0,1,1);
+  --ui-duration-dropdown:250ms;--ui-duration-enter:220ms;--ui-duration-exit:135ms;--ui-duration-control:175ms;
+  --ui-radius-shell:14px;--ui-radius-inset:calc(var(--ui-radius-shell) - 2px);
+  --ui-space-1:4px;--ui-space-2:8px;--ui-space-3:12px;--ui-space-4:16px;--ui-space-5:24px;--ui-space-6:32px;
+}
+.display-serif-word{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.035em!important}
+body.homepage .hero{position:relative;isolation:isolate}
+body.homepage .hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-7% -5% -5%;border-radius:40%;background:radial-gradient(ellipse at 23% 34%,color-mix(in oklch,var(--cyan) 17%,transparent),transparent 62%),radial-gradient(ellipse at 82% 70%,color-mix(in oklch,var(--blue) 11%,transparent),transparent 58%);filter:blur(34px);opacity:.62}
+html[data-theme="light"] body.homepage .hero::before{opacity:.2;filter:blur(42px)}
+html[data-theme="oled"] body.homepage .hero::before{opacity:.34;filter:blur(38px)}
+body.homepage .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+body.homepage .hero>*{position:relative;z-index:1}
+/* Warm neutral light theme; dark and OLED remain cyan-blue. */
+html[data-theme="light"]{--bg:#f6f4ee;--panel:#fffefa;--panel2:#efede5;--line:#d9d3c8;--white:#202f3c;--muted:#56636d;--cyan:#087da8;--blue:#116b91;--gold:#80601f;--ds-copy:#3e5361;--ds-line:rgba(24,91,118,.2);--ds-alpha-border:rgba(8,110,150,.24);color-scheme:light}
+html[data-theme="light"] body{background:#f6f4ee!important;color:#202f3c!important}
+html[data-theme="light"] .site-header,html[data-theme="light"] .site-sidebar,html[data-theme="light"] .site-footer{background:#faf8f2!important;color:#202f3c!important}
+html[data-theme="light"] .project-card,html[data-theme="light"] .update-card,html[data-theme="light"] .faq-item,html[data-theme="light"] .doc-section,html[data-theme="light"] .docs-index-card,html[data-theme="light"] .community-card,html[data-theme="light"] .discussion-card,html[data-theme="light"] .about-grid article{background:#fffefa!important;border-color:#d9d3c8!important}
+html[data-theme="light"] .project-info p,html[data-theme="light"] .doc-section p,html[data-theme="light"] .doc-section li,html[data-theme="light"] .faq-item p,html[data-theme="light"] .updates-note{color:#3e5361!important}
+/* Readable hierarchy, useful labels, tabular numerals and code-only monospace. */
+body{font-size:16px;line-height:1.65;text-rendering:optimizeLegibility}
+:where(p,li,.project-info p,.docs-index-copy p,.update-body p,.doc-section p,.doc-section li,.faq-item p){font-size:max(15px,1rem);line-height:1.68;font-weight:450}
+:where(.eyebrow,.page-context,.docs-index-kind,.sidebar-section-label,.doc-tags span,.tags span,.status-items span){font-size:max(12px,.75rem)!important;font-weight:650!important;line-height:1.4}
+:where(.disclaimer-note,.bug-panel-footnote,.doc-footer,.site-search-footer,.site-language-bar small){font-size:max(12px,.75rem)!important;line-height:1.5}
+:where(time,.version,.version-number,.doc-table td,.doc-table th,[data-count],[data-counter]){font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}
+:where(code,pre,kbd,samp,.doc-code,.code-block,.code-inline){font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace!important;font-variant-numeric:slashed-zero tabular-nums}
+:where(h1,h2,h3,h4){text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+:where(a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--ds-focus,var(--cyan))!important;outline-offset:3px!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--cyan) 20%,transparent)!important}
+:where(button,a,[role="button"]){touch-action:manipulation}
+:where(.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card,.about-grid article){border-radius:var(--ui-radius-shell)!important;transition:transform var(--ui-duration-control) var(--ui-ease-move),box-shadow var(--ui-duration-control) var(--ui-ease-move),border-color var(--ui-duration-control) var(--ui-ease-move),background-color var(--ui-duration-control) var(--ui-ease-move);backface-visibility:hidden;transform-origin:center}
+@media(hover:hover) and (pointer:fine){
+ :where(.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card):hover{transform:translate3d(0,-2px,0) scale(1.003)!important;box-shadow:0 12px 28px color-mix(in srgb,var(--cyan) 13%,transparent)!important}
+ :where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.docs-index-open):hover{transform:translate3d(0,-1px,0)!important}
+ :where(.sidebar-link,.card-links a,.update-links a,.about-links a,.hero-product-links a) .ds-cta-arrow{transition:transform 150ms var(--ui-ease-move)}
+ :where(.sidebar-link,.card-links a,.update-links a,.about-links a,.hero-product-links a):hover .ds-cta-arrow{transform:translate3d(2px,-1px,0)}
+}
+.ds-cta-arrow{display:inline-block;margin-inline-start:.5em;font-size:1.02em;line-height:1;flex:0 0 auto;transition:transform 150ms var(--ui-ease-move)}
+:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.docs-index-open,.update-links a){white-space:nowrap;min-height:44px}
+:where(.sidebar-open,.sidebar-close,.theme-toggle,.site-search-trigger,.site-search-close,.backtop-float,.bug-report-close,.translate-page-button){min-width:44px;min-height:44px}
+.ds-pointer-pressed{scale:.97!important;transition:scale 90ms var(--ui-ease-enter)!important}
+.pixel-btn.primary{box-shadow:0 6px 18px color-mix(in srgb,var(--cyan) 18%,transparent)!important}
+.pixel-btn.primary:focus-visible{box-shadow:0 0 0 5px color-mix(in srgb,var(--cyan) 24%,transparent)!important}
+/* Initial-load list stagger only; never animate sections as they enter the scroll viewport. */
+@keyframes ui-row-enter{from{opacity:0;transform:translate3d(0,7px,0) scale(.995)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ :where(.updates-list>.update-card,.docs-index-grid>.docs-index-card,.about-grid>article,.comments-section .discussion-card){animation:ui-row-enter 230ms var(--ui-ease-enter) both}
+ .updates-list>.update-card:nth-child(1),.docs-index-grid>.docs-index-card:nth-child(1),.about-grid>article:nth-child(1){animation-delay:0ms}
+ .updates-list>.update-card:nth-child(2),.docs-index-grid>.docs-index-card:nth-child(2),.about-grid>article:nth-child(2){animation-delay:32ms}
+ .updates-list>.update-card:nth-child(3),.docs-index-grid>.docs-index-card:nth-child(3),.about-grid>article:nth-child(3){animation-delay:64ms}
+ .updates-list>.update-card:nth-child(4),.docs-index-grid>.docs-index-card:nth-child(4),.about-grid>article:nth-child(4){animation-delay:96ms}
+ .updates-list>.update-card:nth-child(5){animation-delay:128ms}.updates-list>.update-card:nth-child(6){animation-delay:160ms}
+ body.homepage .project-grid>.project-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
+ body.homepage .project-grid>.project-card:nth-child(1){animation-delay:0ms!important}body.homepage .project-grid>.project-card:nth-child(2){animation-delay:36ms!important}body.homepage .project-grid>.project-card:nth-child(3){animation-delay:72ms!important}body.homepage .project-grid>.project-card:nth-child(4){animation-delay:108ms!important}
+}
+/* FAQ details expand in place with a 250ms open and shorter close. */
+details.faq-item{overflow:clip}
+details.faq-item>summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+details.faq-item>summary::-webkit-details-marker{display:none}
+details.faq-item>summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid var(--ds-alpha-border);border-radius:8px;color:var(--cyan);font-size:18px;line-height:1;transition:transform 180ms var(--ui-ease-move),background-color 180ms ease}
+details.faq-item[open]>summary::after{content:"−";transform:rotate(180deg);background:var(--ds-accent-soft)}
+@supports(interpolate-size:allow-keywords){details.faq-item{interpolate-size:allow-keywords}details.faq-item::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size var(--ui-duration-dropdown) var(--ui-ease-move),opacity 160ms var(--ui-ease-exit),content-visibility var(--ui-duration-dropdown) allow-discrete}details.faq-item[open]::details-content{block-size:auto;opacity:1;transition:block-size var(--ui-duration-dropdown) var(--ui-ease-move),opacity 180ms var(--ui-ease-enter),content-visibility var(--ui-duration-dropdown) allow-discrete}@starting-style{details.faq-item[open]::details-content{block-size:0;opacity:0}}}
+/* Popovers begin at .95, use their trigger origin, and leave faster than they enter. */
+[popover]{opacity:0;transform:translate3d(0,5px,0) scale(.95);transform-origin:var(--ds-popover-origin,50% 0%);transition:opacity var(--ui-duration-enter) var(--ui-ease-enter),transform var(--ui-duration-enter) var(--ui-ease-enter),display var(--ui-duration-enter) allow-discrete,overlay var(--ui-duration-enter) allow-discrete}
+[popover]:popover-open{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@starting-style{[popover]:popover-open{opacity:0;transform:translate3d(0,5px,0) scale(.95)}}
+#site-search-overlay .site-search-dialog{transform-origin:var(--ds-popover-origin,50% 0%);transform:translate3d(0,5px,0) scale(.95);transition:opacity var(--ui-duration-enter) var(--ui-ease-enter),transform var(--ui-duration-enter) var(--ui-ease-enter)}
+#site-search-overlay:not([hidden]) .site-search-dialog{opacity:1;transform:translate3d(0,0,0) scale(1)}
+#site-search-overlay.is-closing .site-search-dialog{opacity:0!important;transform:translate3d(0,3px,0) scale(.98)!important;transition:opacity var(--ui-duration-exit) var(--ui-ease-exit),transform var(--ui-duration-exit) var(--ui-ease-exit)!important}
+#bug-report-panel .bug-report-panel{transform-origin:var(--ds-popover-origin,50% 50%);animation:ui-panel-enter var(--ui-duration-enter) var(--ui-ease-enter) both}
+@keyframes ui-panel-enter{from{opacity:0;transform:translate3d(0,5px,0) scale(.95)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+#bug-report-panel.is-closing .bug-report-panel{opacity:0;transform:translate3d(0,3px,0) scale(.98);transition:opacity var(--ui-duration-exit) var(--ui-ease-exit),transform var(--ui-duration-exit) var(--ui-ease-exit);animation:none}
+/* Dark-mode wipe; CSS View Transitions are progressive enhancement only. */
+@media(prefers-reduced-motion:no-preference){::view-transition-old(root){animation:ui-theme-old 150ms var(--ui-ease-exit) both}::view-transition-new(root){animation:ui-theme-wipe 310ms var(--ui-ease-enter) both}@keyframes ui-theme-old{to{opacity:.72}}@keyframes ui-theme-wipe{from{clip-path:circle(0 at var(--ui-theme-x,50vw) var(--ui-theme-y,50vh))}to{clip-path:circle(150vmax at var(--ui-theme-x,50vw) var(--ui-theme-y,50vh))}}}
+.theme-toggle.ds-theme-confirm{animation:ui-theme-confirm 240ms var(--ui-ease-enter) both}
+@keyframes ui-theme-confirm{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cyan) 0%,transparent)}55%{box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 20%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cyan) 0%,transparent)}}
+.theme-toggle-icon{position:relative;isolation:isolate}
+.theme-toggle-icon.ds-icon-swapping{color:transparent!important;filter:none!important}
+.theme-toggle-icon.ds-icon-swapping::before,.theme-toggle-icon.ds-icon-swapping::after{content:attr(data-previous-icon);position:absolute;inset:0;display:grid;place-items:center;font:inherit}
+.theme-toggle-icon.ds-icon-swapping::before{opacity:1;filter:blur(0);animation:ui-icon-out 170ms var(--ui-ease-exit) both}
+.theme-toggle-icon.ds-icon-swapping::after{content:attr(data-current-icon);opacity:0;filter:blur(2px);animation:ui-icon-in 190ms var(--ui-ease-enter) both}
+@keyframes ui-icon-out{to{opacity:0;filter:blur(2px);transform:translateY(-1px)}}
+@keyframes ui-icon-in{from{opacity:0;filter:blur(2px);transform:translateY(1px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+.site-progress-indicator{inline-size:12px;block-size:12px;border-width:2px;animation:siteProgressSpin 650ms linear infinite}
+.site-handoff-overlay{transition:opacity 120ms var(--ui-ease-exit)!important}
+.site-handoff-shape{animation-duration:900ms!important}
+.site-sidebar{transition:transform 230ms var(--ui-ease-move),visibility 230ms linear!important}
+.site-sidebar.is-open .sidebar-link{animation-duration:170ms!important;animation-timing-function:var(--ui-ease-enter)!important}
+@media(hover:none),(pointer:coarse){:where(a,button,[role=button],.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card):hover{transform:none!important;scale:1!important;filter:none!important}:where(.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card):hover{box-shadow:var(--ds-panel-shadow)!important}}
+@media(max-width:600px){body.homepage .hero::before{filter:blur(24px);opacity:.45}body.homepage .hero::after{opacity:.018}:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.docs-index-open){min-height:44px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}:where(.updates-list>.update-card,.docs-index-grid>.docs-index-card,.about-grid>article,body.homepage .project-grid>.project-card){animation:none!important;opacity:1!important;transform:none!important}:where([popover],#site-search-overlay .site-search-dialog,#bug-report-panel .bug-report-panel,details.faq-item::details-content){animation:none!important;transition:none!important;transform:none!important}.theme-toggle.ds-theme-confirm,.theme-toggle-icon.ds-icon-swapping{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* Final cascade corrections: keep CTA labels and arrows on one line on phones. */
+@media(max-width:600px){
+ body.homepage .hero-actions>.pixel-btn{white-space:nowrap!important;flex-wrap:nowrap!important;gap:6px!important;min-width:0!important;padding-inline:7px!important;font-size:11px!important}
+ body.homepage .hero-actions>.pixel-btn .ds-cta-arrow{margin-inline-start:.25em;font-size:.9em}
+}
+/* These row entrances are intentionally page-load-only and override the old static fallback. */
+@media(prefers-reduced-motion:no-preference){
+ .updates-list>.update-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
+ .updates-list>.update-card:nth-child(1){animation-delay:0ms!important}
+ .updates-list>.update-card:nth-child(2){animation-delay:32ms!important}
+ .updates-list>.update-card:nth-child(3){animation-delay:64ms!important}
+ .updates-list>.update-card:nth-child(4){animation-delay:96ms!important}
+ .updates-list>.update-card:nth-child(5){animation-delay:128ms!important}
+ .updates-list>.update-card:nth-child(6){animation-delay:160ms!important}
+ .docs-index-grid>.docs-index-card,.about-grid>article,.comments-section .discussion-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
+}
