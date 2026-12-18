@@ -304,25 +304,9 @@ html,body{width:100%;max-width:100%;margin:0!important;overflow-x:clip!important
 
 
 /* Editorial refinement: restrained material, typography and usable controls. */
-:root{
-  --ui-paper:oklch(97.2% .012 88);
-  --ui-ink:oklch(24% .025 245);
-  --ui-grid:color-mix(in oklch,var(--cyan) 7%,transparent);
-}
-html[data-theme="light"]{
-  --bg:oklch(96.5% .014 88);
-  --panel:oklch(99% .008 88);
-  --panel2:oklch(93.5% .014 88);
-  --line:oklch(85% .018 245);
-  --cyan:oklch(47% .095 235);
-  --blue:oklch(49% .105 235);
-  --gold:oklch(54% .11 72);
-  --white:oklch(24% .026 245);
-  --muted:oklch(48% .026 245);
-  color-scheme:light;
-}
+:root{--ui-grid:color-mix(in oklch,var(--cyan) 7%,transparent)}
 html[data-theme="light"] body{
-  background:linear-gradient(180deg,oklch(97.4% .012 88),var(--bg) 32rem)!important;
+  background:linear-gradient(180deg,color-mix(in oklch,var(--bg) 96%,white),var(--bg) 32rem)!important;
 }
 html[data-theme="light"] .shade{
   background:linear-gradient(180deg,color-mix(in oklch,var(--bg) 76%,white),var(--bg) 72%)!important;
@@ -365,7 +349,7 @@ blockquote p{margin:0}
   white-space:nowrap;
 }
 @supports(text-box-trim:trim-both){
-  .doc-hero h1,body.homepage .hero-copy h1{ text-box-trim:trim-both; }
+  .doc-hero h1,body.homepage .hero-copy h1{text-box-trim:trim-both}
 }
 
 /* Useful texture belongs on code and product surfaces, not behind every paragraph. */
@@ -397,12 +381,6 @@ body.homepage .project-info h3,.docs-index-copy h2{
   overflow:hidden;
   text-wrap:pretty;
 }
-body.homepage .project-info p,.docs-index-copy p{
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:3;
-  overflow:hidden;
-}
 body.homepage .project-card:hover,.docs-index-card:hover{
   border-color:color-mix(in oklch,var(--cyan) 58%,var(--ui-border))!important;
   box-shadow:0 3px 12px color-mix(in oklch,var(--bg) 72%,transparent)!important;
@@ -412,13 +390,8 @@ body.homepage .project-card:hover,.docs-index-card:hover{
 :where(button,a,[role=button],summary,.theme-toggle,.sidebar-open,.sidebar-close){
   -webkit-tap-highlight-color:transparent;
 }
-:where(.site-header nav a,.theme-toggle,.sidebar-open,.sidebar-close,.faq-item>summary){
-  min-height:44px;
-}
-:where(input,select,textarea){
-  min-height:44px;
-  border-radius:8px;
-}
+:where(.site-header nav a,.theme-toggle,.sidebar-open,.sidebar-close,.faq-item>summary){min-height:44px}
+:where(input,select,textarea){min-height:44px;border-radius:8px}
 :where(input,select,textarea)::placeholder{color:color-mix(in oklch,var(--muted) 78%,transparent)}
 ::selection{background:color-mix(in oklch,var(--cyan) 28%,transparent);color:var(--white)}
 @media(hover:hover) and (pointer:fine){
