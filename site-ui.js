@@ -502,3 +502,17 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     if (target.matches(".pixel-btn,.discussion-button,.nav-github,.sidebar-link,.site-search-results a,.project-card[data-doc-url],.docs-index-card,.docs-index-open,.doc-actions a")) showProgress(target);
   }, true);
 })();
+
+/* Responsive data-table labels use the real column headings on small screens. */
+(() => {
+  "use strict";
+  document.querySelectorAll("table.doc-table").forEach(table => {
+    const headings = Array.from(table.querySelectorAll("thead th"), th => th.textContent.trim());
+    table.querySelectorAll("tbody tr").forEach(row => {
+      Array.from(row.cells).forEach((cell, index) => {
+        const label = headings[index];
+        if (label) cell.setAttribute("data-label", label === "FABRIC API" ? "Fabric API" : label.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()));
+      });
+    });
+  });
+})();
