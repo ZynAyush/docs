@@ -71,9 +71,6 @@
         transition.finished.finally(() => {root.style.removeProperty("--ui-theme-x");root.style.removeProperty("--ui-theme-y");});
       } catch (_) { commitTheme(); }
     } else commitTheme();
-    button.classList.remove("ds-theme-confirm");
-    void button.offsetWidth;
-    if (motionAllowed) {button.classList.add("ds-theme-confirm");window.setTimeout(() => button.classList.remove("ds-theme-confirm"), 260);}
   });
 
   // Resilient avatar loading for the creator's Minecraft skin head.
