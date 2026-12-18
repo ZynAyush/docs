@@ -283,3 +283,8 @@ details.faq-item>p,details.faq-item>div{padding:0 38px 16px 0!important}
 
 /* Respect the hidden attribute for overlays and semantic hidden content. */
 [hidden]{display:none!important}
+
+/* Consistent box model across legacy routes and the shared Jekyll layout. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0!important;overflow-x:clip!important}
+.site-header{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important}
