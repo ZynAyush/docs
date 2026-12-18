@@ -867,3 +867,20 @@ details.faq-item[open]>summary::after{content:"−";transform:rotate(180deg);bac
 @media(hover:none),(pointer:coarse){:where(a,button,[role=button],.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card):hover{transform:none!important;scale:1!important;filter:none!important}:where(.project-card,.update-card,.docs-index-card,.faq-item,.community-card,.discussion-card):hover{box-shadow:var(--ds-panel-shadow)!important}}
 @media(max-width:600px){body.homepage .hero::before{filter:blur(24px);opacity:.45}body.homepage .hero::after{opacity:.018}:where(.pixel-btn,.doc-actions a,.discussion-button,.disclaimer-accept,.discord-join,.docs-index-open){min-height:44px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}:where(.updates-list>.update-card,.docs-index-grid>.docs-index-card,.about-grid>article,body.homepage .project-grid>.project-card){animation:none!important;opacity:1!important;transform:none!important}:where([popover],#site-search-overlay .site-search-dialog,#bug-report-panel .bug-report-panel,details.faq-item::details-content){animation:none!important;transition:none!important;transform:none!important}.theme-toggle.ds-theme-confirm,.theme-toggle-icon.ds-icon-swapping{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* Final cascade corrections: keep CTA labels and arrows on one line on phones. */
+@media(max-width:600px){
+ body.homepage .hero-actions>.pixel-btn{white-space:nowrap!important;flex-wrap:nowrap!important;gap:6px!important;min-width:0!important;padding-inline:7px!important;font-size:11px!important}
+ body.homepage .hero-actions>.pixel-btn .ds-cta-arrow{margin-inline-start:.25em;font-size:.9em}
+}
+/* These row entrances are intentionally page-load-only and override the old static fallback. */
+@media(prefers-reduced-motion:no-preference){
+ .updates-list>.update-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
+ .updates-list>.update-card:nth-child(1){animation-delay:0ms!important}
+ .updates-list>.update-card:nth-child(2){animation-delay:32ms!important}
+ .updates-list>.update-card:nth-child(3){animation-delay:64ms!important}
+ .updates-list>.update-card:nth-child(4){animation-delay:96ms!important}
+ .updates-list>.update-card:nth-child(5){animation-delay:128ms!important}
+ .updates-list>.update-card:nth-child(6){animation-delay:160ms!important}
+ .docs-index-grid>.docs-index-card,.about-grid>article,.comments-section .discussion-card{animation:ui-row-enter 230ms var(--ui-ease-enter) both!important}
+}
