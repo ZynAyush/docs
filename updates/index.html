@@ -23,12 +23,32 @@
 .updates-note h2{font-size:20px;font-weight:850;margin:0 0 9px}
 .updates-note p{font-size:15px;line-height:1.65;color:#afc4d5;margin:0}
 @media(max-width:700px){.updates-hero{padding-top:38px}.update-card{grid-template-columns:1fr;gap:14px;padding:18px}.update-meta{flex-direction:row;align-items:center;flex-wrap:wrap}.update-body h2{font-size:23px}.update-body p{font-size:15px}}
+
+/* Project-linked compatibility updates */
+.update-card.update-project-card{grid-template-columns:132px minmax(0,1fr);align-items:center;gap:24px}
+.update-project-icon{display:block;width:88px;height:88px;object-fit:contain;border:1px solid rgba(95,190,228,.28);border-radius:12px;background:#071a2b;box-shadow:none}
+.update-project-card .update-meta{align-items:flex-start;gap:10px}
+.update-project-card .update-type{font-size:11px;font-weight:750;letter-spacing:.055em}
+.update-project-card .update-meta time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.update-project-card .update-body h2{font-size:clamp(20px,2vw,27px);text-wrap:balance}
+.update-project-card .update-body code{font:600 .88em/1.4 ui-monospace,'SFMono-Regular',Consolas,monospace;color:#b8e8ff;background:rgba(73,191,255,.09);border:1px solid rgba(73,191,255,.16);border-radius:5px;padding:2px 5px}
+.update-project-card .update-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 0;text-underline-offset:4px}
+@media(max-width:700px){
+ .update-card.update-project-card{grid-template-columns:minmax(0,1fr);gap:14px}
+ .update-project-card .update-meta{flex-direction:row;align-items:center;gap:10px 12px}
+ .update-project-icon{width:56px;height:56px;flex:0 0 56px}
+ .update-project-card .update-type{padding:6px 8px}
+ .update-project-card .update-body h2{font-size:21px;line-height:1.25}
+ .update-project-card .update-links{gap:4px 13px}
+}
+@media(prefers-reduced-motion:reduce){.update-project-icon{transition:none!important}}
+
 </style>
-<meta name="description" content="Read release notes and development updates for ZynAyush Minecraft mods, plugins, tools and resource packs."/>
+<meta name="description" content="Read release notes, compatibility updates and project maintenance notes for ZynAyush Minecraft mods, plugins and resource packs."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="ZynAyush — Project Archive"/>
 <meta property="og:title" content="Project Updates — ZynAyush"/>
-<meta property="og:description" content="Read release notes and development updates for ZynAyush Minecraft mods, plugins, tools and resource packs."/>
+<meta property="og:description" content="Read release notes, compatibility updates and project maintenance notes for ZynAyush Minecraft mods, plugins and resource packs."/>
 <meta property="og:url" content="https://zynayush.github.io/docs/updates/"/>
 <meta property="og:image" content="https://zynayush.github.io/docs/assets/og-preview.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -96,21 +116,69 @@
 </section>
 </div><main class="doc-wrap updates-main">
 <div class="doc-top"><a href="/docs/home/">← PROJECT ARCHIVE</a><span class="eyebrow">FIELD NOTES / RELEASES</span></div>
-<section class="doc-hero updates-hero"><p class="page-context">BUILD NOTES, RELEASES, PROJECT CHANGES</p><h1>PROJECT <span class="cyan">Updates</span></h1><p class="lede">This page lists releases, important fixes and ongoing work. Updates are added when there is something specific to share.</p><div class="doc-actions"><a href="/docs/projects/">BROWSE PROJECTS </a><a href="https://modrinth.com/user/zynayush" rel="noopener noreferrer" target="_blank">MODRINTH PROFILE </a></div></section>
+<section class="doc-hero updates-hero"><p class="page-context">BUILD NOTES, RELEASES, PROJECT CHANGES</p><h1>PROJECT <span class="cyan">Updates</span></h1><p class="lede">Project releases, compatibility changes and important maintenance notes. Each dated entry links to the relevant project page and the source change.</p><div class="doc-actions"><a href="/docs/projects/">BROWSE PROJECTS </a><a href="https://modrinth.com/user/zynayush" rel="noopener noreferrer" target="_blank">MODRINTH PROFILE </a></div></section>
 <section class="updates-list">
+<article class="update-card update-featured update-project-card" data-project="zeroxfog">
+  <div class="update-meta">
+   <img class="update-project-icon" src="https://cdn.modrinth.com/data/1tFrosnS/ad51d5766613ddfe6bbc9d1b2521cd3254c62cef_96.webp" alt="ZeroXFog official project icon" width="88" height="88" loading="lazy" decoding="async"/>
+   <span class="update-type">COMPATIBILITY</span>
+   <time datetime="2026-12-18">18 DEC 2026</time>
+  </div>
+  <div class="update-body">
+   <h2>ZeroXFog — Metadata extended through Minecraft 26.4</h2>
+   <p>Updated <code>pack/pack.mcmeta</code> to declare compatibility through Minecraft 26.4. The modern <code>overlay_2</code> range now reaches resource-pack format 104, while the earlier overlay keeps its separate format range.</p>
+   <div class="update-links">
+    <a href="/docs/zeroxfog/">PROJECT GUIDE</a>
+    <a href="https://modrinth.com/mod/zeroxfog" rel="noopener noreferrer" target="_blank">MODRINTH PAGE</a>
+    <a href="https://github.com/ZynAyush/ZeroXFog/commit/a31036f559e5755b5ceb7d621479ec3c966cba7e" rel="noopener noreferrer" target="_blank">SOURCE CHANGE · a31036f</a>
+   </div>
+  </div>
+ </article>
+<article class="update-card update-project-card" data-project="netherite">
+  <div class="update-meta">
+   <img class="update-project-icon" src="https://cdn.modrinth.com/data/BaTJVnz4/166fdd85ebb6b893e1f134e477b42828d3693efb_96.webp" alt="Netherite Stones &amp; Ores official project icon" width="88" height="88" loading="lazy" decoding="async"/>
+   <span class="update-type">COMPATIBILITY</span>
+   <time datetime="2026-12-18">18 DEC 2026</time>
+  </div>
+  <div class="update-body">
+   <h2>Netherite Stones &amp; Ores — Compatibility declared from 1.18 through 26.4</h2>
+   <p>Updated <code>pack/pack.mcmeta</code> to declare resource-pack compatibility from Minecraft 1.18 through 26.4, with the supported-format range and matching lower and upper format bounds.</p>
+   <div class="update-links">
+    <a href="/docs/netherite-stones-ores/">PROJECT GUIDE</a>
+    <a href="https://modrinth.com/resourcepack/netherite-stones-ores" rel="noopener noreferrer" target="_blank">MODRINTH PAGE</a>
+    <a href="https://github.com/ZynAyush/Netherite-Stones-Ores/commit/3dfafd2a2b028123f46070426183d0d785801402" rel="noopener noreferrer" target="_blank">SOURCE CHANGE · 3dfafd2</a>
+   </div>
+  </div>
+ </article>
+<article class="update-card update-project-card" data-project="smooth">
+  <div class="update-meta">
+   <img class="update-project-icon" src="https://cdn.modrinth.com/data/GGiuxECJ/bcb3fdf3c4ccdc18b59258d0e2ad179715271a9d_96.webp" alt="Smooth Fonts 32x official project icon" width="88" height="88" loading="lazy" decoding="async"/>
+   <span class="update-type">COMPATIBILITY</span>
+   <time datetime="2026-12-18">18 DEC 2026</time>
+  </div>
+  <div class="update-body">
+   <h2>Smooth Fonts 32x — Modern font overlay extended through 26.4</h2>
+   <p>Extended the base pack metadata through Minecraft 26.4 and raised the <code>overlay_modern</code> upper format boundary to 104, keeping the modern font overlay inside the declared support range.</p>
+   <div class="update-links">
+    <a href="/docs/smooth-fonts-32x/">PROJECT GUIDE</a>
+    <a href="https://modrinth.com/resourcepack/smooth-fonts-32x" rel="noopener noreferrer" target="_blank">MODRINTH PAGE</a>
+    <a href="https://github.com/ZynAyush/Smooth-Fonts-32x/commit/d69474c5ea242b477351595e861747352c3c181c" rel="noopener noreferrer" target="_blank">SOURCE CHANGE · d69474c</a>
+   </div>
+  </div>
+ </article>
+<article class="update-card">
+<div class="update-meta"><span class="update-type">ARCHIVE</span><time datetime="2026-11-12">12 NOV 2026</time></div>
+<div class="update-body"><h2>Project archive refresh</h2><p>The archive is being reorganised with clearer project pages, a dedicated About page, direct links to documentation and a public feedback discussion.</p><div class="update-links"><a href="/docs/projects/">EXPLORE THE ARCHIVE </a><a href="/docs/about/">ABOUT THIS SPACE </a><a href="https://github.com/ZynAyush/docs/discussions/1" rel="noopener noreferrer" target="_blank">LEAVE FEEDBACK </a></div></div>
+</article>
 <article class="update-card update-featured">
 <div class="update-meta"><span class="update-type">RELEASE</span><time datetime="2026-10-10">10 OCT 2026</time></div>
 <div class="update-body"><h2>ZeroXFog <span class="cyan">1.2</span> published</h2><p>The published release adds Sodium shader fog support and clearer views in the Nether, End and caves, while keeping the familiar vanilla look.</p><div class="update-links"><a href="https://modrinth.com/mod/zeroxfog" rel="noopener noreferrer" target="_blank">VIEW RELEASE </a><a href="/docs/zeroxfog/">READ THE GUIDE </a><a href="https://github.com/ZynAyush/ZeroXFog" rel="noopener noreferrer" target="_blank">SOURCE </a></div></div>
 </article>
 <article class="update-card">
-<div class="update-meta"><span class="update-type">ARCHIVE</span><time datetime="2026-11-12">12 NOV 2026</time></div>
-<div class="update-body"><h2>Project archive refresh</h2><p>The archive is being reorganised with clearer project pages, a dedicated About page, direct links to documentation and a public feedback discussion.</p><div class="update-links"><a href="/docs/projects/">EXPLORE THE ARCHIVE </a><a href="/docs/about/">ABOUT THIS SPACE </a><a href="https://github.com/ZynAyush/docs/discussions/1" rel="noopener noreferrer" target="_blank">LEAVE FEEDBACK </a></div></div>
-</article>
-<article class="update-card">
 <div class="update-meta"><span class="update-type">ONGOING</span><span>PROJECT MAINTENANCE</span></div>
 <div class="update-body"><h2>Documentation and compatibility</h2><p>Project guides explain installation and intended use. To find the newest supported Minecraft versions, check the Versions tab on each project's Modrinth page before downloading.</p><div class="update-links"><a href="/docs/docs/">OPEN DOCUMENTATION </a><a href="/docs/faq/">READ THE FAQ </a></div></div>
 </article>
-</section>
+ </section>
 <section class="updates-note"><h2>What belongs here?</h2><p>This journal covers important changes, including public releases, compatibility updates, fixes and project milestones. Download links are on each project's official Modrinth page.</p></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><a class="logo" href="/docs/home/"><img alt="ZynAyush Minecraft skin head" class="logo-mark logo-skin-head" decoding="async" height="38" loading="eager" src="https://mc-heads.net/avatar/ZynAyush/64" width="38"/><span>ZYNAYUSH<small>PROJECT ARCHIVE</small></span></a><span>© 2026 ZYNAYUSH, BUILT BLOCK BY BLOCK</span><a href="/docs/about/">ABOUT </a><a href="/docs/home/">HOME ↑</a></div></footer><div class="site-language-bar">
