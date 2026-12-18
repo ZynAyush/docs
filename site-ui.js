@@ -428,7 +428,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       ".site-progress-indicator{position:absolute;z-index:8;top:8px;right:8px;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:siteProgressSpin .72s linear infinite;pointer-events:none}",
       "@keyframes siteProgressSpin{to{transform:rotate(360deg)}}",
       ".project-card[data-doc-url]{position:relative}.tap-pill-guide{position:absolute;z-index:7;top:10px;right:10px;padding:5px 8px;border:1px solid var(--cyan,#49bfff);border-radius:999px;background:var(--panel,#061326);color:var(--cyan,#49bfff);font:800 9px/1 var(--body, sans-serif);letter-spacing:.08em;pointer-events:none;box-shadow:0 3px 12px rgba(0,0,0,.16)}",
-      ".project-card.velocity-tilt-active:hover{transform:perspective(900px) rotateX(var(--site-tilt-x,0deg)) rotateY(var(--site-tilt-y,0deg)) translateY(-3px)!important;transform-style:preserve-3d}",
+      ".project-card.velocity-tilt-active:hover{transform:perspective(900px) rotateX(var(--site-tilt-x,0deg)) rotateY(var(--site-tilt-y,0deg)) translateY(-2px)!important;transform-style:preserve-3d}",
       ".site-toggle-squash{animation:siteToggleSquash .24s cubic-bezier(.2,.8,.2,1)}",
       "@keyframes siteToggleSquash{0%,100%{scale:1}42%{scale:.91 1.06}72%{scale:1.035 .97}}",
       ".site-handoff-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:start center;padding:calc(82px + env(safe-area-inset-top)) 18px 24px;background:var(--bg,#020818);pointer-events:none;opacity:1;transition:opacity .14s ease}",
@@ -510,7 +510,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
         const now = performance.now();
         const elapsed = previousTime ? Math.max(1, now - previousTime) : 16;
         const velocity = previousTime ? Math.min(1, Math.hypot(event.clientX - previousX, event.clientY - previousY) / elapsed / 2.8) : 0;
-        const strength = 2.1 + velocity * 2.4;
+        const strength = 0.55 + velocity * 0.65;
         const horizontal = (event.clientX - rect.left) / Math.max(1, rect.width) - .5;
         const vertical = (event.clientY - rect.top) / Math.max(1, rect.height) - .5;
         card.style.setProperty("--site-tilt-x", (-vertical * strength).toFixed(2) + "deg");
@@ -531,17 +531,7 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     });
   }
 
-  /* One mobile hint teaches that the project tiles are tappable without cluttering every card. */
-  if (touchPointer) {
-    const firstCard = document.querySelector(".project-card[data-doc-url]");
-    if (firstCard && !firstCard.querySelector(".tap-pill-guide")) {
-      const pill = document.createElement("span");
-      pill.className = "tap-pill-guide";
-      pill.setAttribute("aria-hidden", "true");
-      pill.textContent = "TAP TO OPEN";
-      firstCard.appendChild(pill);
-    }
-  }
+  /* Project titles and descriptions identify the tappable cards; no extra hint badge. */
 
   /* Same-origin navigation gets a brief skeleton handoff and a button progress state. */
   const addProgressState = target => {
@@ -590,10 +580,10 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
       overlay.setAttribute("aria-hidden", "true");
       overlay.innerHTML = '<div class="site-handoff-shell"><div class="site-handoff-shape site-handoff-heading"></div><div class="site-handoff-shape site-handoff-hero"></div><div class="site-handoff-shape site-handoff-copy"></div><div class="site-handoff-shape site-handoff-copy short"></div><div class="site-handoff-grid"><div class="site-handoff-shape site-handoff-card"></div><div class="site-handoff-shape site-handoff-card"></div><div class="site-handoff-shape site-handoff-card"></div></div></div>';
       document.body.appendChild(overlay);
-      const visibleFor = reduceMotion ? 90 : 260;
+      const visibleFor = reduceMotion ? 70 : 210;
       window.setTimeout(() => {
         overlay.classList.add("is-exiting");
-        window.setTimeout(() => overlay.remove(), reduceMotion ? 0 : 150);
+        window.setTimeout(() => overlay.remove(), reduceMotion ? 0 : 120);
       }, visibleFor);
     }
   } catch (_) {}
@@ -673,4 +663,23 @@ document.querySelectorAll(".project-card[data-doc-url]").forEach(card => {
     window.addEventListener("resize", setSidebarOrigin, {passive:true});
     setSidebarOrigin();
   }
+})();
+
+
+/* Directional cues on CTA controls; accessible label text stays unchanged. */
+(() => {
+  "use strict";
+  const selector = "a.pixel-btn,.hero-actions a,.doc-actions a,.discussion-button,.discord-join,.disclaimer-accept,.translate-page-button,.docs-index-open,.update-links a";
+  document.querySelectorAll(selector).forEach(element => {
+    if (element.querySelector(".ds-cta-arrow") || /[→↗]\s*$/.test(element.textContent.trim())) return;
+    const arrow = document.createElement("span");
+    arrow.className = "ds-cta-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    let external = false;
+    if (element.tagName === "A" && element.href) {
+      try { external = new URL(element.href, location.href).origin !== location.origin; } catch (_) {}
+    }
+    arrow.textContent = external ? "↗" : "→";
+    element.appendChild(arrow);
+  });
 })();
