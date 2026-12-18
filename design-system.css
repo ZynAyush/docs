@@ -280,3 +280,6 @@ details.faq-item>p,details.faq-item>div{padding:0 38px 16px 0!important}
  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
  .ds-pointer-pressed{scale:1!important}
 }
+
+/* Respect the hidden attribute for overlays and semantic hidden content. */
+[hidden]{display:none!important}
