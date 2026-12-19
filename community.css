@@ -91,3 +91,30 @@ html[data-theme="oled"] .community-card{background:#07090a!important;border-colo
 .footer-social:hover{transform:translateY(-2px);background:rgba(88,101,242,.12);border-color:rgba(130,145,255,.4)}
 @media(max-width:760px){.community-card{padding:0 16px}.community-card-main{gap:15px}.community-card-main p{font-size:16px}.discord-server-icon{width:58px;height:58px;flex-basis:58px}.discord-join{padding:13px 15px;font-size:9px}.footer-inner{gap:12px}.footer-social{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.discord-join,.footer-social{transition:none}.discord-join:hover,.footer-social:hover{transform:none}}
+
+
+/* Royal light controls: strong brand contrast on the warm neutral surface. */
+html[data-theme="light"] .community-card{
+  background:linear-gradient(145deg,#e3d9ca,#d8cdbd)!important;
+  border-color:#aa9b87!important;
+  box-shadow:0 9px 22px rgba(43,32,52,.09)!important;
+}
+html[data-theme="light"] .community-card-top,
+html[data-theme="light"] .community-card-bottom{color:#5e5563!important;border-color:#b9aa95!important}
+html[data-theme="light"] .community-online{color:#365c48!important}
+html[data-theme="light"] .community-card-main h3{color:#292335!important}
+html[data-theme="light"] .community-card-main p{color:#5e5563!important}
+html[data-theme="light"] .discord-server-icon{border-color:#897995!important;box-shadow:0 0 0 4px rgba(87,64,99,.08),0 7px 18px rgba(43,32,52,.11)!important}
+html[data-theme="light"] .discord-join{
+  background:linear-gradient(135deg,#59456f,#423052)!important;color:#fff7eb!important;
+  border:1px solid #423052!important;box-shadow:0 5px 14px rgba(62,43,93,.2)!important;
+}
+html[data-theme="light"] .discord-join:hover{background:#382747!important;filter:none!important}
+html[data-theme="light"] .footer-social{
+  background:#ded3c4!important;border:1px solid #b9aa95!important;
+  box-shadow:0 2px 5px rgba(43,32,52,.06)!important;
+}
+html[data-theme="light"] .discord-footer{color:#48408a!important}
+html[data-theme="light"] .profile-footer{color:#355849!important}
+html[data-theme="light"] .footer-social .footer-arrow{color:#7a5b23!important;opacity:1!important}
+html[data-theme="light"] .footer-social:hover{background:#d3c7b7!important;border-color:#806024!important;transform:translateY(-1px)!important}

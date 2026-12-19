@@ -187,3 +187,54 @@ html[data-theme="light"] .faq-item{background:#fff8eb!important;color:#44362a!im
 html[data-theme="light"] .docs-index-art{background:linear-gradient(145deg,#d5ddc3,#a9b99a)!important}
 html[data-theme="light"] .docs-index-art-smooth{background:linear-gradient(145deg,#e8dec9,#bdc6a6)!important}
 html[data-theme="light"] .smooth-font-sample{color:#684c37!important;text-shadow:0 3px 10px rgba(92,76,50,.12)!important}
+
+
+/* Royal light surfaces for documentation, guides, updates and FAQs. */
+html[data-theme="light"] .doc-wrap,
+html[data-theme="light"] .doc-content{color:#292335!important}
+html[data-theme="light"] .doc-top,
+html[data-theme="light"] .doc-hero,
+html[data-theme="light"] .doc-section,
+html[data-theme="light"] .doc-footer{border-color:#b9aa95!important}
+html[data-theme="light"] .doc-hero h1{color:#292335!important}
+html[data-theme="light"] .doc-hero .lede,
+html[data-theme="light"] .doc-section p,
+html[data-theme="light"] .doc-section li,
+html[data-theme="light"] .update-body p{color:#5e5563!important}
+html[data-theme="light"] .doc-section h2{color:#7a5b23!important}
+html[data-theme="light"] .doc-note,
+html[data-theme="light"] .faq-item,
+html[data-theme="light"] .update-card,
+html[data-theme="light"] .updates-note,
+html[data-theme="light"] .docs-index-card,
+html[data-theme="light"] .about-focus-grid article{
+  background:#f0e8dc!important;color:#292335!important;
+  border-color:#b9aa95!important;box-shadow:0 7px 18px rgba(43,32,52,.07)!important;
+}
+html[data-theme="light"] .faq-item summary{color:#493553!important}
+html[data-theme="light"] .faq-item p,html[data-theme="light"] .faq-item li{color:#5e5563!important}
+html[data-theme="light"] .doc-code,
+html[data-theme="light"] .doc-section .doc-code,
+html[data-theme="light"] .doc-wrap .doc-code,
+html[data-theme="light"] .doc-section pre,
+html[data-theme="light"] .doc-wrap pre{
+  background:#ddd3c5!important;color:#34283d!important;
+  border:1px solid #b9aa95!important;border-left:3px solid #574063!important;
+  box-shadow:0 4px 12px rgba(43,32,52,.07)!important;
+}
+html[data-theme="light"] .doc-code code,
+html[data-theme="light"] .doc-section pre code,
+html[data-theme="light"] .doc-wrap pre code{color:#34283d!important}
+html[data-theme="light"] .doc-actions a{
+  background:#ded3c4!important;color:#493553!important;border:1px solid #897995!important;
+}
+html[data-theme="light"] .doc-actions a:first-child{
+  background:#493553!important;color:#fff7eb!important;border-color:#493553!important;
+}
+html[data-theme="light"] .docs-index-copy h2,
+html[data-theme="light"] .about-focus-grid h3,
+html[data-theme="light"] .about-grid h3{color:#292335!important}
+html[data-theme="light"] .docs-index-copy p,
+html[data-theme="light"] .about-focus-grid p,
+html[data-theme="light"] .about-grid p{color:#5e5563!important}
+html[data-theme="light"] .docs-index-open{color:#574063!important}
