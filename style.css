@@ -2031,3 +2031,17 @@ html[data-theme="light"] .security-method{
   white-space:nowrap!important;
   flex:0 0 auto!important;
 }
+
+
+/* Wide compatibility matrices scroll inside the reading column, not the page. */
+.doc-table{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-inline:contain;
+}
+.doc-table thead,.doc-table tbody{width:100%}
+.doc-table th,.doc-table td{white-space:nowrap}
