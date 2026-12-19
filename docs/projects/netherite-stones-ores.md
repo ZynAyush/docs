@@ -28,7 +28,7 @@ This is a client-side resource pack. It does not turn blocks into Netherite Bloc
 
 ## Compatibility and release notes
 
-The source-tracked 1.1 release lists Minecraft Java 1.20–1.21.x and 26.1–26.3. Check the Modrinth Versions page for the exact supported version list and the newest build. The repository holds the extracted release under `pack/` and the original ZIP under `releases/1.1/`.
+The source-tracked 1.1 release lists Minecraft Java 1.20–1.21.x and 26.1–26.3. The repository pack metadata declares resource-pack formats 8–104 (Minecraft Java 1.18–26.4); this is a metadata range, not a claim that every version has a separately listed or tested release. Check the Modrinth Versions page for the exact supported version list and the newest build. The repository holds the extracted release under `pack/` and the original ZIP under `releases/1.1/`.
 
 ## Troubleshooting
 
