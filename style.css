@@ -2066,3 +2066,36 @@ html[data-theme="light"] .security-method{
     font-size:21px!important;line-height:1.75!important;
   }
 }
+
+
+/* Finish the same royal treatment through the header, footer and language controls. */
+html[data-theme="light"] .site-header .nav-github{
+  background:#ded3c4!important;color:#493553!important;
+  border:1px solid #897995!important;
+  box-shadow:0 2px 5px rgba(43,32,52,.06)!important;
+}
+html[data-theme="light"] .site-header .nav-github:hover{
+  background:#d3c7b7!important;color:#3e2c49!important;border-color:#7a5b23!important;
+}
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .site-language-bar{
+  background:#ded3c4!important;color:#413748!important;
+  border-color:#b9aa95!important;
+}
+html[data-theme="light"] .footer-inner,
+html[data-theme="light"] .footer-inner .logo,
+html[data-theme="light"] .footer-inner .logo span,
+html[data-theme="light"] .site-language-bar .language-caption,
+html[data-theme="light"] .site-language-bar small{color:#493f50!important}
+html[data-theme="light"] .site-language-bar select{
+  background:#f4ede1!important;color:#292335!important;border:1px solid #a99a85!important;
+}
+html[data-theme="light"] .translate-page-button{
+  background:#ded3c4!important;color:#493553!important;border:1px solid #897995!important;
+}
+html[data-theme="light"] .translate-page-button:hover{background:#d3c7b7!important;border-color:#7a5b23!important}
+@media(max-width:600px){
+  .doc-hero h1,.updates-hero h1,.security-intro h1,.about-hero h1{
+    font-size:clamp(32px,9.7vw,42px)!important;line-height:1.08!important;
+  }
+}
