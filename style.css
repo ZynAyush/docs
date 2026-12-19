@@ -2045,3 +2045,24 @@ html[data-theme="light"] .security-method{
 }
 .doc-table thead,.doc-table tbody{width:100%}
 .doc-table th,.doc-table td{white-space:nowrap}
+
+
+/* Keep editorial scale proportional to the homepage on large desktop canvases. */
+@media(min-width:1500px) and (max-width:1919px){
+  .doc-hero h1,.updates-hero h1,.security-intro h1,.about-hero h1{
+    font-size:clamp(60px,4vw,68px)!important;
+  }
+  .doc-hero .lede,.security-lead,.doc-section p,.doc-section li,
+  .update-body p,.security-method p{
+    font-size:20px!important;line-height:1.7!important;
+  }
+}
+@media(min-width:1920px){
+  .doc-hero h1,.updates-hero h1,.security-intro h1,.about-hero h1{
+    font-size:clamp(72px,4.2vw,96px)!important;
+  }
+  .doc-hero .lede,.security-lead,.doc-section p,.doc-section li,
+  .update-body p,.security-method p{
+    font-size:21px!important;line-height:1.75!important;
+  }
+}
