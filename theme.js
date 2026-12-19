@@ -12,7 +12,7 @@
     } catch (_) {}
     return "dark";
   };
-  const applyTheme = (mode, persist = false, animateIcon = false) => {
+  const applyTheme = (mode, persist = false) => {
     const current = themes.includes(mode) ? mode : "dark";
     root.setAttribute("data-theme", current);
     root.style.colorScheme = current === "oled" ? "dark" : current;
@@ -22,29 +22,8 @@
       const icon = button.querySelector(".theme-toggle-icon");
       button.setAttribute("aria-pressed", String(current !== "dark"));
       button.setAttribute("aria-label", "Current theme: " + current.toUpperCase() + ". Click to switch to " + next.toUpperCase() + " mode.");
-      button.setAttribute("title", current.toUpperCase() + " mode — next: " + next.toUpperCase());
-      if (icon) {
-        const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (animateIcon && motionAllowed) {
-          icon.dataset.previousIcon = icon.textContent || icons[current];
-          icon.dataset.currentIcon = icons[current];
-          icon.textContent = icons[current];
-          icon.classList.remove("ds-icon-swapping");
-          void icon.offsetWidth;
-          icon.classList.add("ds-icon-swapping");
-          window.clearTimeout(icon._swapTimer);
-          icon._swapTimer = window.setTimeout(() => {
-            icon.classList.remove("ds-icon-swapping");
-            delete icon.dataset.previousIcon;
-            delete icon._swapTimer;
-          }, 210);
-        } else {
-          icon.textContent = icons[current];
-          delete icon.dataset.previousIcon;
-          icon.dataset.currentIcon = icons[current];
-          icon.classList.remove("ds-icon-swapping");
-        }
-      }
+      button.setAttribute("title", current.toUpperCase() + " mode · next: " + next.toUpperCase());
+      if (icon) icon.textContent = icons[current];
       button.dataset.currentTheme = current;
     });
     if (persist) {
@@ -58,19 +37,7 @@
     const button = event.target.closest("[data-theme-toggle]");
     if (!button) return;
     const current = root.getAttribute("data-theme") || "dark";
-    const next = nextMode[current] || "dark";
-    const motionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const x = Number.isFinite(event.clientX) && event.clientX > 0 ? event.clientX : window.innerWidth / 2;
-    const y = Number.isFinite(event.clientY) && event.clientY > 0 ? event.clientY : 54;
-    root.style.setProperty("--ui-theme-x", x + "px");
-    root.style.setProperty("--ui-theme-y", y + "px");
-    const commitTheme = () => applyTheme(next, true, event.detail > 0);
-    if (motionAllowed && typeof document.startViewTransition === "function") {
-      try {
-        const transition = document.startViewTransition(commitTheme);
-        transition.finished.finally(() => {root.style.removeProperty("--ui-theme-x");root.style.removeProperty("--ui-theme-y");});
-      } catch (_) { commitTheme(); }
-    } else commitTheme();
+    applyTheme(nextMode[current] || "dark", true);
   });
 
   // Resilient avatar loading for the creator's Minecraft skin head.
