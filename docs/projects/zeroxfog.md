@@ -31,7 +31,7 @@ Resource-pack priority matters: another pack with overlapping shader files place
 
 ## Compatibility and release notes
 
-The source-tracked 1.2 release lists Java versions from 1.20–1.21.x, snapshots, and Minecraft 26.1–26.3. Modrinth's current Versions page is authoritative for the exact files available today. The repository stores the extracted pack under `pack/` and the original published ZIP under `releases/1.2/`.
+The source-tracked 1.2 release lists Java versions from 1.20–1.21.x, snapshots, and Minecraft 26.1–26.3. The repository pack metadata declares resource-pack formats 8–104 (Minecraft Java 1.18–26.4); this is a metadata range, not a claim that every version has a separately listed or tested release. Modrinth's current Versions page is authoritative for available downloads. The repository stores the extracted pack under `pack/` and the original published ZIP under `releases/1.2/`.
 
 ## Troubleshooting
 

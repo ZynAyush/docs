@@ -28,7 +28,7 @@ The pack does not add gameplay mechanics, change chat features, translate text o
 
 ## Compatibility and release notes
 
-The source-tracked 1.2 release lists Minecraft Java 1.20–1.21.x, snapshots and 26.1–26.3. Check Modrinth’s Versions page for the precise list and current release. The repository’s `pack/` directory is an extracted copy of the published pack, not the editable font authoring project. The original ZIP is retained in `releases/1.2/`.
+The source-tracked 1.2 release lists Minecraft Java 1.20–1.21.x, snapshots and 26.1–26.3. The repository pack metadata declares resource-pack formats 8–104 (Minecraft Java 1.18–26.4); this is a metadata range, not a claim that every version has a separately listed or tested release. Check Modrinth’s Versions page for the precise list and current release. The repository’s `pack/` directory is an extracted copy of the published pack, not the editable font authoring project. The original ZIP is retained in `releases/1.2/`.
 
 ## Troubleshooting
 
