@@ -1968,3 +1968,66 @@ html[data-theme="light"] .footer-inner a:hover{color:#3e2c49!important}
   .about-focus-grid{grid-template-columns:1fr!important}
   .site-language-inner{justify-content:flex-start!important}
 }
+
+
+/* Align the verification sections to the shared content canvas. */
+.security-intro,.security-projects,.security-method{
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+  margin-inline:auto!important;
+}
+html[data-theme="light"] .security-intro,
+html[data-theme="light"] .security-projects,
+html[data-theme="light"] .security-method{
+  width:min(1160px,calc(100% - 48px))!important;
+  max-width:1160px!important;
+}
+@media(min-width:1500px){
+  .security-intro,.security-projects,.security-method,
+  html[data-theme="light"] .security-intro,
+  html[data-theme="light"] .security-projects,
+  html[data-theme="light"] .security-method{
+    width:min(1480px,calc(100% - 76px))!important;
+    max-width:1480px!important;
+  }
+}
+@media(min-width:1920px){
+  .security-intro,.security-projects,.security-method,
+  html[data-theme="light"] .security-intro,
+  html[data-theme="light"] .security-projects,
+  html[data-theme="light"] .security-method{
+    width:min(1640px,calc(100% - 160px))!important;
+    max-width:1640px!important;
+  }
+}
+@media(max-width:900px){
+  .security-intro,.security-projects,.security-method,
+  html[data-theme="light"] .security-intro,
+  html[data-theme="light"] .security-projects,
+  html[data-theme="light"] .security-method{
+    width:calc(100% - 48px)!important;
+    max-width:none!important;
+  }
+}
+@media(max-width:600px){
+  .security-intro,.security-projects,.security-method,
+  html[data-theme="light"] .security-intro,
+  html[data-theme="light"] .security-projects,
+  html[data-theme="light"] .security-method{
+    width:calc(100% - 30px)!important;
+    max-width:none!important;
+  }
+}
+
+/* Keep the GitHub header control on the same compact baseline on every route. */
+.site-header nav>.nav-github{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  height:38px!important;
+  min-height:38px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  flex:0 0 auto!important;
+}
